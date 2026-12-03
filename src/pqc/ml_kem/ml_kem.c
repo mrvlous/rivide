@@ -374,6 +374,17 @@ static rivide_status_t ml_kem_decaps(uint8_t *ss, const uint8_t *ct, const uint8
         rivide_cleanse(&s_hat_check, sizeof(s_hat_check));
     }
 
+    /* NIST FIPS 203 Section 7.3: Hash check on decapsulation key (H(pk) == h_pk). */
+    {
+        uint8_t h_pk_expected[32];
+        rivide_sha3_256(h_pk_expected, pk, pk_bytes);
+        cmp = rivide_ct_memcmp(h_pk_expected, h_pk, 32);
+        rivide_cleanse(h_pk_expected, sizeof(h_pk_expected));
+        if (cmp != 0) {
+            return RIVIDE_ERR_INVALID_PARAM;
+        }
+    }
+
     ml_kem_decrypt_internal(m_prime, ct, sk, k, du, dv);
 
     for (i = 0; i < 32; i++) {

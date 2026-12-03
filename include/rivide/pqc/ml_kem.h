@@ -168,6 +168,9 @@ rivide_status_t rivide_ml_kem_768_encaps(uint8_t *ct, uint8_t *ss, const uint8_t
  *
  * @return @ref RIVIDE_SUCCESS on success.
  * @return @ref RIVIDE_ERR_NULL_PTR if any pointer is NULL.
+ * @return @ref RIVIDE_ERR_INVALID_PARAM if @p sk fails FIPS 203 Section 7.3
+ *         decapsulation key validation (non-canonical coefficients or
+ *         inconsistent embedded public-key digest @c H(pk)).
  */
 rivide_status_t rivide_ml_kem_768_decaps(uint8_t *ss, const uint8_t *ct, const uint8_t *sk);
 
@@ -200,6 +203,10 @@ rivide_status_t rivide_ml_kem_1024_encaps(uint8_t *ct, uint8_t *ss, const uint8_
  * @param[in]  sk  Decapsulation key (3168 bytes).
  *
  * @return @ref RIVIDE_SUCCESS on success.
+ * @return @ref RIVIDE_ERR_NULL_PTR if any pointer is NULL.
+ * @return @ref RIVIDE_ERR_INVALID_PARAM if @p sk fails FIPS 203 Section 7.3
+ *         decapsulation key validation (non-canonical coefficients or
+ *         inconsistent embedded public-key digest @c H(pk)).
  */
 rivide_status_t rivide_ml_kem_1024_decaps(uint8_t *ss, const uint8_t *ct, const uint8_t *sk);
 
