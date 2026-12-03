@@ -204,3 +204,71 @@ int test_ml_kem_null_pointers(void) {
 
     return 0;
 }
+
+int test_ml_kem_768_invalid_sk_hash_check(void) {
+    uint8_t pk[RIVIDE_ML_KEM_768_PK_BYTES];
+    uint8_t sk[RIVIDE_ML_KEM_768_SK_BYTES];
+    uint8_t ct[RIVIDE_ML_KEM_768_CT_BYTES];
+    uint8_t ss_encap[RIVIDE_ML_KEM_SS_BYTES];
+    uint8_t ss_decap[RIVIDE_ML_KEM_SS_BYTES];
+    size_t pk_offset = 384U * RIVIDE_ML_KEM_768_K;
+    size_t h_pk_offset = pk_offset + RIVIDE_ML_KEM_768_PK_BYTES;
+
+    ASSERT_OK(rivide_ml_kem_768_keygen(pk, sk));
+    ASSERT_OK(rivide_ml_kem_768_encaps(ct, ss_encap, pk));
+
+    /* Control: valid keypair succeeds and matches shared secret. */
+    ASSERT_OK(rivide_ml_kem_768_decaps(ss_decap, ct, sk));
+    ASSERT_MEM_EQ(ss_encap, ss_decap, RIVIDE_ML_KEM_SS_BYTES);
+
+    /* Tamper with cached H(pk) digest in sk. */
+    sk[h_pk_offset] ^= 0x01;
+    ASSERT_EQ(rivide_ml_kem_768_decaps(ss_decap, ct, sk), RIVIDE_ERR_INVALID_PARAM);
+    sk[h_pk_offset] ^= 0x01;
+
+    /* Tamper with embedded pk in sk while leaving H(pk) unchanged. */
+    sk[pk_offset] ^= 0x01;
+    ASSERT_EQ(rivide_ml_kem_768_decaps(ss_decap, ct, sk), RIVIDE_ERR_INVALID_PARAM);
+    sk[pk_offset] ^= 0x01;
+
+    /* Implicit rejection still works on valid sk with tampered ciphertext. */
+    ct[0] ^= 0x01;
+    ASSERT_OK(rivide_ml_kem_768_decaps(ss_decap, ct, sk));
+    ASSERT_MEM_NE(ss_encap, ss_decap, RIVIDE_ML_KEM_SS_BYTES);
+
+    return 0;
+}
+
+int test_ml_kem_1024_invalid_sk_hash_check(void) {
+    uint8_t pk[RIVIDE_ML_KEM_1024_PK_BYTES];
+    uint8_t sk[RIVIDE_ML_KEM_1024_SK_BYTES];
+    uint8_t ct[RIVIDE_ML_KEM_1024_CT_BYTES];
+    uint8_t ss_encap[RIVIDE_ML_KEM_SS_BYTES];
+    uint8_t ss_decap[RIVIDE_ML_KEM_SS_BYTES];
+    size_t pk_offset = 384U * RIVIDE_ML_KEM_1024_K;
+    size_t h_pk_offset = pk_offset + RIVIDE_ML_KEM_1024_PK_BYTES;
+
+    ASSERT_OK(rivide_ml_kem_1024_keygen(pk, sk));
+    ASSERT_OK(rivide_ml_kem_1024_encaps(ct, ss_encap, pk));
+
+    /* Control: valid keypair succeeds and matches shared secret. */
+    ASSERT_OK(rivide_ml_kem_1024_decaps(ss_decap, ct, sk));
+    ASSERT_MEM_EQ(ss_encap, ss_decap, RIVIDE_ML_KEM_SS_BYTES);
+
+    /* Tamper with cached H(pk) digest in sk. */
+    sk[h_pk_offset] ^= 0x01;
+    ASSERT_EQ(rivide_ml_kem_1024_decaps(ss_decap, ct, sk), RIVIDE_ERR_INVALID_PARAM);
+    sk[h_pk_offset] ^= 0x01;
+
+    /* Tamper with embedded pk in sk while leaving H(pk) unchanged. */
+    sk[pk_offset] ^= 0x01;
+    ASSERT_EQ(rivide_ml_kem_1024_decaps(ss_decap, ct, sk), RIVIDE_ERR_INVALID_PARAM);
+    sk[pk_offset] ^= 0x01;
+
+    /* Implicit rejection still works on valid sk with tampered ciphertext. */
+    ct[0] ^= 0x01;
+    ASSERT_OK(rivide_ml_kem_1024_decaps(ss_decap, ct, sk));
+    ASSERT_MEM_NE(ss_encap, ss_decap, RIVIDE_ML_KEM_SS_BYTES);
+
+    return 0;
+}

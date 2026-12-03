@@ -90,3 +90,18 @@ fn test_ml_kem_shared_secret_raii() {
             .expect("ML-KEM-1024 Decaps failed");
     assert_eq!(*alice1024_secret, bob1024.shared_secret);
 }
+
+#[test]
+fn test_ml_kem_768_imported_sk_inconsistent_digest_rejected() {
+    let alice = MlKem768::keypair().expect("ML-KEM-768 KeyGen failed");
+    let bob = MlKem768::encapsulate(&alice.public_key).expect("ML-KEM-768 Encaps failed");
+
+    let mut sk_bytes = *alice.secret_key.as_bytes();
+    // Flip a bit in the cached H(pk) digest (offset = 384*3 + 1184 = 2336).
+    sk_bytes[2336] ^= 0x01;
+    let bad_sk = rivide::kem::MlKem768SecretKey::from_bytes(sk_bytes);
+
+    let err = MlKem768::decapsulate(&bob.ciphertext, &bad_sk)
+        .expect_err("Decaps must reject inconsistent H(pk) in imported secret key");
+    assert_eq!(err, rivide::RivideError::InvalidParameter);
+}
