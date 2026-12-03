@@ -65,9 +65,10 @@ For $\eta = 2$, each sample $x \in \{-2, -1, 0, 1, 2\}$ is generated from 4 pseu
 
 To achieve Indistinguishability under Chosen-Ciphertext Attacks (**IND-CCA2**), ML-KEM wraps an underlying CPA-secure Public Key Encryption (PKE) scheme using the Fujisaki-Okamoto (FO) transform:
 
-1. **Decryption**: $\mathbf{m}' = \text{PKE.Decrypt}(\text{sk}_{pke}, \text{ct})$.
-2. **Re-encryption**: $(\mathbf{u}', v') = \text{PKE.Encrypt}(\text{pk}, \mathbf{m}', \text{coins}' = G(\mathbf{m}' \parallel H(\text{pk})))$.
-3. **Implicit Rejection**:
+1. **Decapsulation Key Validation (FIPS 203 Section 7.3)**: Verifies that all secret-vector coefficients satisfy $s_i \in [0, q-1]$ and that the cached digest matches the embedded encapsulation key ($H(\text{pk}) \stackrel{?}{=} h$) in constant time, rejecting malformed keys before decapsulation.
+2. **Decryption**: $\mathbf{m}' = \text{PKE.Decrypt}(\text{sk}_{pke}, \text{ct})$.
+3. **Re-encryption**: $(\mathbf{u}', v') = \text{PKE.Encrypt}(\text{pk}, \mathbf{m}', \text{coins}' = G(\mathbf{m}' \parallel H(\text{pk})))$.
+4. **Implicit Rejection**:
    $$\text{ct} \stackrel{?}{=} (\mathbf{u}', v')$$
    If matched: $K = J(K_{true} \parallel H(\text{ct}))$.  
    If mismatched: $K = J(z \parallel H(\text{ct}))$ using pseudorandom reject value $z$ to prevent chosen-ciphertext oracle leakage.
