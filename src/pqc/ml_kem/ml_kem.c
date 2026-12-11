@@ -385,6 +385,16 @@ static rivide_status_t ml_kem_decaps(uint8_t *ss, const uint8_t *ct, const uint8
         }
     }
 
+    /* Defense-in-depth: validate embedded encapsulation key coeffs (t_hat < 3329). */
+    {
+        polyvec_t t_hat_check;
+        if (polyvec_frombytes_check(&t_hat_check, pk, k) != 0) {
+            rivide_cleanse(&t_hat_check, sizeof(t_hat_check));
+            return RIVIDE_ERR_INVALID_PARAM;
+        }
+        rivide_cleanse(&t_hat_check, sizeof(t_hat_check));
+    }
+
     ml_kem_decrypt_internal(m_prime, ct, sk, k, du, dv);
 
     for (i = 0; i < 32; i++) {
