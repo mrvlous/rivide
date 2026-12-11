@@ -49,6 +49,16 @@
         }                                                                   \
     } while (0)
 
+#define NAPI_CHECK_CLEANSE(env, call, buf, len)                             \
+    do {                                                                    \
+        napi_status _status = (call);                                       \
+        if (_status != napi_ok) {                                           \
+            rivide_cleanse((buf), (len));                                   \
+            napi_throw_error((env), NULL, "Node-API internal call failed"); \
+            return NULL;                                                    \
+        }                                                                   \
+    } while (0)
+
 #define THROW_TYPE_ERROR(env, msg)                 \
     do {                                           \
         napi_throw_type_error((env), NULL, (msg)); \
@@ -72,7 +82,8 @@ static inline bool get_buffer_arg(napi_env env, napi_value value, uint8_t **data
         return false;
     }
     if (*length == 0) {
-        *data = (uint8_t *)"";
+        static uint8_t empty_buf[1] = {0};
+        *data = empty_buf;
         return true;
     }
     if (!buf_ptr) {

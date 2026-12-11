@@ -29,15 +29,20 @@ static napi_value js_ml_kem_768_keygen(napi_env env, napi_callback_info info) {
 
     rivide_status_t status = rivide_ml_kem_768_keygen(pk, sk);
     if (status != RIVIDE_SUCCESS) {
+        rivide_cleanse(sk, sizeof(sk));
         THROW_ERROR(env, "ML-KEM-768 keypair generation failed");
     }
 
     napi_value obj, pk_buf, sk_buf;
-    NAPI_CHECK(env, napi_create_object(env, &obj));
-    NAPI_CHECK(env, napi_create_buffer_copy(env, RIVIDE_ML_KEM_768_PK_BYTES, pk, NULL, &pk_buf));
-    NAPI_CHECK(env, napi_create_buffer_copy(env, RIVIDE_ML_KEM_768_SK_BYTES, sk, NULL, &sk_buf));
-    NAPI_CHECK(env, napi_set_named_property(env, obj, "publicKey", pk_buf));
-    NAPI_CHECK(env, napi_set_named_property(env, obj, "secretKey", sk_buf));
+    NAPI_CHECK_CLEANSE(env, napi_create_object(env, &obj), sk, sizeof(sk));
+    NAPI_CHECK_CLEANSE(env,
+                       napi_create_buffer_copy(env, RIVIDE_ML_KEM_768_PK_BYTES, pk, NULL, &pk_buf),
+                       sk, sizeof(sk));
+    NAPI_CHECK_CLEANSE(env,
+                       napi_create_buffer_copy(env, RIVIDE_ML_KEM_768_SK_BYTES, sk, NULL, &sk_buf),
+                       sk, sizeof(sk));
+    NAPI_CHECK_CLEANSE(env, napi_set_named_property(env, obj, "publicKey", pk_buf), sk, sizeof(sk));
+    NAPI_CHECK_CLEANSE(env, napi_set_named_property(env, obj, "secretKey", sk_buf), sk, sizeof(sk));
 
     rivide_cleanse(sk, sizeof(sk));
     return obj;
@@ -63,15 +68,21 @@ static napi_value js_ml_kem_768_encaps(napi_env env, napi_callback_info info) {
 
     rivide_status_t status = rivide_ml_kem_768_encaps(ct, ss, pk_data);
     if (status != RIVIDE_SUCCESS) {
+        rivide_cleanse(ss, sizeof(ss));
         THROW_ERROR(env, "ML-KEM-768 encapsulation failed");
     }
 
     napi_value obj, ct_buf, ss_buf;
-    NAPI_CHECK(env, napi_create_object(env, &obj));
-    NAPI_CHECK(env, napi_create_buffer_copy(env, RIVIDE_ML_KEM_768_CT_BYTES, ct, NULL, &ct_buf));
-    NAPI_CHECK(env, napi_create_buffer_copy(env, RIVIDE_ML_KEM_SS_BYTES, ss, NULL, &ss_buf));
-    NAPI_CHECK(env, napi_set_named_property(env, obj, "ciphertext", ct_buf));
-    NAPI_CHECK(env, napi_set_named_property(env, obj, "sharedSecret", ss_buf));
+    NAPI_CHECK_CLEANSE(env, napi_create_object(env, &obj), ss, sizeof(ss));
+    NAPI_CHECK_CLEANSE(env,
+                       napi_create_buffer_copy(env, RIVIDE_ML_KEM_768_CT_BYTES, ct, NULL, &ct_buf),
+                       ss, sizeof(ss));
+    NAPI_CHECK_CLEANSE(env, napi_create_buffer_copy(env, RIVIDE_ML_KEM_SS_BYTES, ss, NULL, &ss_buf),
+                       ss, sizeof(ss));
+    NAPI_CHECK_CLEANSE(env, napi_set_named_property(env, obj, "ciphertext", ct_buf), ss,
+                       sizeof(ss));
+    NAPI_CHECK_CLEANSE(env, napi_set_named_property(env, obj, "sharedSecret", ss_buf), ss,
+                       sizeof(ss));
 
     rivide_cleanse(ss, sizeof(ss));
     return obj;
@@ -101,11 +112,13 @@ static napi_value js_ml_kem_768_decaps(napi_env env, napi_callback_info info) {
     uint8_t ss[RIVIDE_ML_KEM_SS_BYTES];
     rivide_status_t status = rivide_ml_kem_768_decaps(ss, ct_data, sk_data);
     if (status != RIVIDE_SUCCESS) {
+        rivide_cleanse(ss, sizeof(ss));
         THROW_ERROR(env, "ML-KEM-768 decapsulation failed");
     }
 
     napi_value ss_buf;
-    NAPI_CHECK(env, napi_create_buffer_copy(env, RIVIDE_ML_KEM_SS_BYTES, ss, NULL, &ss_buf));
+    NAPI_CHECK_CLEANSE(env, napi_create_buffer_copy(env, RIVIDE_ML_KEM_SS_BYTES, ss, NULL, &ss_buf),
+                       ss, sizeof(ss));
     rivide_cleanse(ss, sizeof(ss));
     return ss_buf;
 }
@@ -117,15 +130,20 @@ static napi_value js_ml_kem_1024_keygen(napi_env env, napi_callback_info info) {
 
     rivide_status_t status = rivide_ml_kem_1024_keygen(pk, sk);
     if (status != RIVIDE_SUCCESS) {
+        rivide_cleanse(sk, sizeof(sk));
         THROW_ERROR(env, "ML-KEM-1024 keypair generation failed");
     }
 
     napi_value obj, pk_buf, sk_buf;
-    NAPI_CHECK(env, napi_create_object(env, &obj));
-    NAPI_CHECK(env, napi_create_buffer_copy(env, RIVIDE_ML_KEM_1024_PK_BYTES, pk, NULL, &pk_buf));
-    NAPI_CHECK(env, napi_create_buffer_copy(env, RIVIDE_ML_KEM_1024_SK_BYTES, sk, NULL, &sk_buf));
-    NAPI_CHECK(env, napi_set_named_property(env, obj, "publicKey", pk_buf));
-    NAPI_CHECK(env, napi_set_named_property(env, obj, "secretKey", sk_buf));
+    NAPI_CHECK_CLEANSE(env, napi_create_object(env, &obj), sk, sizeof(sk));
+    NAPI_CHECK_CLEANSE(env,
+                       napi_create_buffer_copy(env, RIVIDE_ML_KEM_1024_PK_BYTES, pk, NULL, &pk_buf),
+                       sk, sizeof(sk));
+    NAPI_CHECK_CLEANSE(env,
+                       napi_create_buffer_copy(env, RIVIDE_ML_KEM_1024_SK_BYTES, sk, NULL, &sk_buf),
+                       sk, sizeof(sk));
+    NAPI_CHECK_CLEANSE(env, napi_set_named_property(env, obj, "publicKey", pk_buf), sk, sizeof(sk));
+    NAPI_CHECK_CLEANSE(env, napi_set_named_property(env, obj, "secretKey", sk_buf), sk, sizeof(sk));
 
     rivide_cleanse(sk, sizeof(sk));
     return obj;
@@ -151,15 +169,21 @@ static napi_value js_ml_kem_1024_encaps(napi_env env, napi_callback_info info) {
 
     rivide_status_t status = rivide_ml_kem_1024_encaps(ct, ss, pk_data);
     if (status != RIVIDE_SUCCESS) {
+        rivide_cleanse(ss, sizeof(ss));
         THROW_ERROR(env, "ML-KEM-1024 encapsulation failed");
     }
 
     napi_value obj, ct_buf, ss_buf;
-    NAPI_CHECK(env, napi_create_object(env, &obj));
-    NAPI_CHECK(env, napi_create_buffer_copy(env, RIVIDE_ML_KEM_1024_CT_BYTES, ct, NULL, &ct_buf));
-    NAPI_CHECK(env, napi_create_buffer_copy(env, RIVIDE_ML_KEM_SS_BYTES, ss, NULL, &ss_buf));
-    NAPI_CHECK(env, napi_set_named_property(env, obj, "ciphertext", ct_buf));
-    NAPI_CHECK(env, napi_set_named_property(env, obj, "sharedSecret", ss_buf));
+    NAPI_CHECK_CLEANSE(env, napi_create_object(env, &obj), ss, sizeof(ss));
+    NAPI_CHECK_CLEANSE(env,
+                       napi_create_buffer_copy(env, RIVIDE_ML_KEM_1024_CT_BYTES, ct, NULL, &ct_buf),
+                       ss, sizeof(ss));
+    NAPI_CHECK_CLEANSE(env, napi_create_buffer_copy(env, RIVIDE_ML_KEM_SS_BYTES, ss, NULL, &ss_buf),
+                       ss, sizeof(ss));
+    NAPI_CHECK_CLEANSE(env, napi_set_named_property(env, obj, "ciphertext", ct_buf), ss,
+                       sizeof(ss));
+    NAPI_CHECK_CLEANSE(env, napi_set_named_property(env, obj, "sharedSecret", ss_buf), ss,
+                       sizeof(ss));
 
     rivide_cleanse(ss, sizeof(ss));
     return obj;
@@ -189,11 +213,13 @@ static napi_value js_ml_kem_1024_decaps(napi_env env, napi_callback_info info) {
     uint8_t ss[RIVIDE_ML_KEM_SS_BYTES];
     rivide_status_t status = rivide_ml_kem_1024_decaps(ss, ct_data, sk_data);
     if (status != RIVIDE_SUCCESS) {
+        rivide_cleanse(ss, sizeof(ss));
         THROW_ERROR(env, "ML-KEM-1024 decapsulation failed");
     }
 
     napi_value ss_buf;
-    NAPI_CHECK(env, napi_create_buffer_copy(env, RIVIDE_ML_KEM_SS_BYTES, ss, NULL, &ss_buf));
+    NAPI_CHECK_CLEANSE(env, napi_create_buffer_copy(env, RIVIDE_ML_KEM_SS_BYTES, ss, NULL, &ss_buf),
+                       ss, sizeof(ss));
     rivide_cleanse(ss, sizeof(ss));
     return ss_buf;
 }

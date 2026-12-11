@@ -29,15 +29,20 @@ static napi_value js_ml_dsa_65_keygen(napi_env env, napi_callback_info info) {
 
     rivide_status_t status = rivide_ml_dsa_65_keygen(pk, sk);
     if (status != RIVIDE_SUCCESS) {
+        rivide_cleanse(sk, sizeof(sk));
         THROW_ERROR(env, "ML-DSA-65 keypair generation failed");
     }
 
     napi_value obj, pk_buf, sk_buf;
-    NAPI_CHECK(env, napi_create_object(env, &obj));
-    NAPI_CHECK(env, napi_create_buffer_copy(env, RIVIDE_ML_DSA_65_PK_BYTES, pk, NULL, &pk_buf));
-    NAPI_CHECK(env, napi_create_buffer_copy(env, RIVIDE_ML_DSA_65_SK_BYTES, sk, NULL, &sk_buf));
-    NAPI_CHECK(env, napi_set_named_property(env, obj, "publicKey", pk_buf));
-    NAPI_CHECK(env, napi_set_named_property(env, obj, "secretKey", sk_buf));
+    NAPI_CHECK_CLEANSE(env, napi_create_object(env, &obj), sk, sizeof(sk));
+    NAPI_CHECK_CLEANSE(env,
+                       napi_create_buffer_copy(env, RIVIDE_ML_DSA_65_PK_BYTES, pk, NULL, &pk_buf),
+                       sk, sizeof(sk));
+    NAPI_CHECK_CLEANSE(env,
+                       napi_create_buffer_copy(env, RIVIDE_ML_DSA_65_SK_BYTES, sk, NULL, &sk_buf),
+                       sk, sizeof(sk));
+    NAPI_CHECK_CLEANSE(env, napi_set_named_property(env, obj, "publicKey", pk_buf), sk, sizeof(sk));
+    NAPI_CHECK_CLEANSE(env, napi_set_named_property(env, obj, "secretKey", sk_buf), sk, sizeof(sk));
 
     rivide_cleanse(sk, sizeof(sk));
     return obj;
@@ -118,15 +123,20 @@ static napi_value js_ml_dsa_87_keygen(napi_env env, napi_callback_info info) {
 
     rivide_status_t status = rivide_ml_dsa_87_keygen(pk, sk);
     if (status != RIVIDE_SUCCESS) {
+        rivide_cleanse(sk, sizeof(sk));
         THROW_ERROR(env, "ML-DSA-87 keypair generation failed");
     }
 
     napi_value obj, pk_buf, sk_buf;
-    NAPI_CHECK(env, napi_create_object(env, &obj));
-    NAPI_CHECK(env, napi_create_buffer_copy(env, RIVIDE_ML_DSA_87_PK_BYTES, pk, NULL, &pk_buf));
-    NAPI_CHECK(env, napi_create_buffer_copy(env, RIVIDE_ML_DSA_87_SK_BYTES, sk, NULL, &sk_buf));
-    NAPI_CHECK(env, napi_set_named_property(env, obj, "publicKey", pk_buf));
-    NAPI_CHECK(env, napi_set_named_property(env, obj, "secretKey", sk_buf));
+    NAPI_CHECK_CLEANSE(env, napi_create_object(env, &obj), sk, sizeof(sk));
+    NAPI_CHECK_CLEANSE(env,
+                       napi_create_buffer_copy(env, RIVIDE_ML_DSA_87_PK_BYTES, pk, NULL, &pk_buf),
+                       sk, sizeof(sk));
+    NAPI_CHECK_CLEANSE(env,
+                       napi_create_buffer_copy(env, RIVIDE_ML_DSA_87_SK_BYTES, sk, NULL, &sk_buf),
+                       sk, sizeof(sk));
+    NAPI_CHECK_CLEANSE(env, napi_set_named_property(env, obj, "publicKey", pk_buf), sk, sizeof(sk));
+    NAPI_CHECK_CLEANSE(env, napi_set_named_property(env, obj, "secretKey", sk_buf), sk, sizeof(sk));
 
     rivide_cleanse(sk, sizeof(sk));
     return obj;
