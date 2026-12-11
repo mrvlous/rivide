@@ -45,7 +45,7 @@ fn main() {
     let encrypted = AesGcm::encrypt_256(&session_key, &iv, payload, Some(aad))
         .expect("AES-GCM encryption failed");
     println!("  Ciphertext : {} bytes", encrypted.ciphertext.len());
-    println!("  Auth Tag   : {:02x?}", &encrypted.tag);
+    println!("  Auth Tag   : {:02x?}", encrypted.tag);
 
     // 4. [Server] Decapsulate symmetric key and decrypt payload
     println!("\n[Server] Decapsulating symmetric key and decrypting payload...");
