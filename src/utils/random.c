@@ -85,25 +85,34 @@ rivide_status_t rivide_reset_rng_callback(void) {
  */
 #define RIVIDE_GETRANDOM_MAX_CHUNK (16 * 1024 * 1024)
 
+/** @brief Maximum consecutive EINTR/EAGAIN retries before failing RNG acquisition. */
+#define RIVIDE_GETRANDOM_MAX_RETRIES 1024U
+
 /**
  * @brief Linux implementation using getrandom(2).
  *
  * Loops until all requested bytes are filled, handling partial reads
  * and signal interruptions (EINTR/EAGAIN) from the kernel entropy pool.
  * Clamps chunk requests to prevent EINVAL on large buffers and guards against
- * zero-return infinite loops.
+ * zero-return or infinite-retry loops.
  */
 static rivide_status_t rivide_os_randombytes(uint8_t *buf, size_t len) {
+    unsigned int retries = 0;
+
     while (len > 0) {
         size_t chunk =
             (len > (size_t)RIVIDE_GETRANDOM_MAX_CHUNK) ? (size_t)RIVIDE_GETRANDOM_MAX_CHUNK : len;
         ssize_t ret = getrandom(buf, chunk, 0);
         if (ret <= 0) {
             if (ret < 0 && (errno == EINTR || errno == EAGAIN)) {
+                if (++retries >= RIVIDE_GETRANDOM_MAX_RETRIES) {
+                    return RIVIDE_ERR_RNG_FAILURE;
+                }
                 continue;
             }
             return RIVIDE_ERR_RNG_FAILURE;
         }
+        retries = 0;
         buf += (size_t)ret;
         len -= (size_t)ret;
     }
