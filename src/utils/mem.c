@@ -46,6 +46,14 @@ void rivide_cleanse(void *ptr, size_t len) {
 #endif
 }
 
+#if defined(__GNUC__) || defined(__clang__)
+#define RIVIDE_CONSTTIME_BARRIER(var) __asm__ volatile("" : "+r"(var))
+#elif defined(_MSC_VER)
+#define RIVIDE_CONSTTIME_BARRIER(var) _ReadWriteBarrier()
+#else
+#define RIVIDE_CONSTTIME_BARRIER(var) ((void)0)
+#endif
+
 int rivide_ct_memcmp(const void *a, const void *b, size_t len) {
     if (len == 0) {
         return 0;
@@ -61,6 +69,7 @@ int rivide_ct_memcmp(const void *a, const void *b, size_t len) {
 
     for (i = 0; i < len; i++) {
         diff |= (unsigned int)(pa[i] ^ pb[i]);
+        RIVIDE_CONSTTIME_BARRIER(diff);
     }
 
     /*
@@ -69,14 +78,6 @@ int rivide_ct_memcmp(const void *a, const void *b, size_t len) {
      */
     return (int)((diff | (0u - diff)) >> 31u);
 }
-
-#if defined(__GNUC__) || defined(__clang__)
-#define RIVIDE_CONSTTIME_BARRIER(var) __asm__ volatile("" : "+r"(var))
-#elif defined(_MSC_VER)
-#define RIVIDE_CONSTTIME_BARRIER(var) _ReadWriteBarrier()
-#else
-#define RIVIDE_CONSTTIME_BARRIER(var) ((void)0)
-#endif
 
 void rivide_ct_select(void *dst, const void *src_a, const void *src_b, size_t len, int selector) {
     if (!dst || !src_a || !src_b || len == 0) {
