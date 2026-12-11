@@ -73,3 +73,14 @@ test('ML-KEM: Buffer Validation and Error Handling', () => {
         mlKem1024.encaps(Buffer.alloc(100)); // Invalid PK length
     }, /publicKey must be a Buffer of exactly 1568 bytes/);
 });
+
+test('ML-KEM-768: Reject Secret Key with Inconsistent Embedded Public-Key Digest', () => {
+    const alice = mlKem768.keypair();
+    const bob = mlKem768.encaps(alice.publicKey);
+    const badSk = Buffer.from(alice.secretKey);
+    badSk[2336] ^= 0x01; // Flip bit in cached H(pk)
+
+    assert.throws(() => {
+        mlKem768.decaps(bob.ciphertext, badSk);
+    });
+});

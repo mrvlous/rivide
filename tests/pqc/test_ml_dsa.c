@@ -299,3 +299,22 @@ int test_ml_dsa_87_null_and_buffer_bounds(void) {
 
     return 0;
 }
+
+int test_ml_dsa_65_invalid_sk_bounds(void) {
+    uint8_t pk[RIVIDE_ML_DSA_65_PK_BYTES];
+    uint8_t sk[RIVIDE_ML_DSA_65_SK_BYTES];
+    uint8_t sig[RIVIDE_ML_DSA_65_SIG_BYTES];
+    size_t siglen = sizeof(sig);
+
+    ASSERT_OK(rivide_ml_dsa_65_keygen(pk, sk));
+
+    /*
+     * ML-DSA-65 uses eta = 4 (4-bit nibbles, offset = 32 + 32 + 64 = 128 for s1).
+     * Nibble 0xF decodes to 4 - 15 = -11, which violates [-4, 4].
+     */
+    sk[128] = 0xFF;
+    ASSERT_EQ(rivide_ml_dsa_65_sign(sig, &siglen, test_msg, sizeof(test_msg), sk),
+              RIVIDE_ERR_INVALID_PARAM);
+
+    return 0;
+}
