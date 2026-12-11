@@ -188,8 +188,20 @@ static rivide_status_t ml_dsa_sign_internal(uint8_t *sig, size_t *siglen, const 
         return RIVIDE_ERR_INVALID_PARAM;
     }
 
-    /* Unpack secret key. */
+    /* Unpack secret key and validate secret vector bounds ([-eta, eta]). */
     dsa_unpack_sk(rho, tr, K, &s1, &s2, &t0, sk, k, l, eta);
+    for (i = 0; i < l; i++) {
+        if (dsa_poly_chknorm(&s1.vec[i], eta + 1)) {
+            status = RIVIDE_ERR_INVALID_PARAM;
+            goto cleanup;
+        }
+    }
+    for (i = 0; i < k; i++) {
+        if (dsa_poly_chknorm(&s2.vec[i], eta + 1)) {
+            status = RIVIDE_ERR_INVALID_PARAM;
+            goto cleanup;
+        }
+    }
 
     /* NTT(s1), NTT(s2), NTT(t0). */
     for (i = 0; i < l; i++) {
@@ -517,12 +529,6 @@ static rivide_status_t ml_dsa_verify_internal(const uint8_t *sig, size_t siglen,
 
     /* Unpack signature: c_tilde || z || h. */
     sig_offset = ctilde_bytes;
-
-    if (gamma1 == (1 << 17)) {
-        z_bytes_per_poly = 576;
-    } else {
-        z_bytes_per_poly = 640;
-    }
 
     for (i = 0; i < l; i++) {
         dsa_poly_unpack_z(&z.vec[i], sig + sig_offset, gamma1);
