@@ -308,6 +308,7 @@ static int test_dudect_ct_memcmp(void) {
     uint8_t buf_a[32];
     uint8_t buf_b[32];
     uint8_t buf_c[32];
+    uint8_t target_buf[32];
     dudect_stats_t stats_class0;
     dudect_stats_t stats_class1;
     double t_val;
@@ -332,7 +333,6 @@ static int test_dudect_ct_memcmp(void) {
     /* Statistical sampling loop */
     for (i = 0; i < DUDECT_SAMPLE_COUNT; i++) {
         uint8_t coin;
-        const uint8_t *target_buf;
         uint64_t t0;
         uint64_t t1;
         double diff;
@@ -340,14 +340,15 @@ static int test_dudect_ct_memcmp(void) {
 
         rivide_randombytes(&coin, 1);
         coin &= 1;
-        target_buf = (coin == 0) ? buf_b : buf_c;
+        /* Use a single target_buf address for both classes to eliminate cache-set aliasing. */
+        memcpy(target_buf, (coin == 0) ? buf_b : buf_c, sizeof(target_buf));
 
         t0 = get_time_ticks();
-        for (k = 0; k < 64; k++) {
+        for (k = 0; k < 256; k++) {
             dummy += rivide_ct_memcmp(buf_a, target_buf, sizeof(buf_a));
         }
         t1 = get_time_ticks();
-        diff = (double)(t1 - t0) / 64.0;
+        diff = (double)(t1 - t0) / 256.0;
 
         if (coin == 0) {
             stats_update(&stats_class0, diff);
@@ -360,6 +361,7 @@ static int test_dudect_ct_memcmp(void) {
     rivide_cleanse(buf_a, sizeof(buf_a));
     rivide_cleanse(buf_b, sizeof(buf_b));
     rivide_cleanse(buf_c, sizeof(buf_c));
+    rivide_cleanse(target_buf, sizeof(target_buf));
 
     t_val = compute_t_statistic(&stats_class0, &stats_class1);
     printf("  Samples Collected : %zu (Class 0: %.0f, Class 1: %.0f)\n",
