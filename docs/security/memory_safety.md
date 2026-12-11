@@ -42,6 +42,7 @@ Rivide systematically sanitizes all sensitive stack buffers across all primitive
 4. **Defensive Digest Cleansing**: Zeroizes output digest buffers on invalid NULL input pointers in SHA-3 and SHAKE routines to prevent silent forged empty-digest outputs.
 5. **AES Block & AEAD Stack Cleansing**: Cleanses intermediate S-box outputs and round state buffers in `rivide_aes_encrypt_block` and intermediate counter, length, and tag buffers in `rivide_aes_gcm_encrypt`/`decrypt`.
 6. **Keccak-f[1600] State Scrubbing**: Cleanses 280 bytes of intermediate step mapping accumulators ($C$, $D$, $B$) in `rivide_keccak_f1600`.
+7. **Cross-Language Binding Error-Path Cleansing**: Node-API (`napi_kem.c`, `napi_dsa.c`) and Rust (`kem.rs`, `dsa.rs`) wrappers ensure secret key and shared secret stack buffers are cleansed via `rivide_cleanse` or RAII `Drop` on all error paths.
 
 ## 3. High-Level RAII Drop Integration
 
