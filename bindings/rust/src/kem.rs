@@ -162,12 +162,13 @@ impl MlKem768 {
     /// Generates a new post-quantum ML-KEM-768 keypair.
     pub fn keypair() -> Result<MlKem768KeyPair, RivideError> {
         let mut pk = [0u8; RIVIDE_ML_KEM_768_PK_BYTES];
-        let mut sk = [0u8; RIVIDE_ML_KEM_768_SK_BYTES];
+        let mut sk = MlKem768SecretKey([0u8; RIVIDE_ML_KEM_768_SK_BYTES]);
 
-        let status = unsafe { rivide_ml_kem_768_keygen(pk.as_mut_ptr(), sk.as_mut_ptr()) };
-        RivideError::from_status(status).map(|_| MlKem768KeyPair {
+        let status = unsafe { rivide_ml_kem_768_keygen(pk.as_mut_ptr(), sk.0.as_mut_ptr()) };
+        RivideError::from_status(status)?;
+        Ok(MlKem768KeyPair {
             public_key: MlKem768PublicKey(pk),
-            secret_key: MlKem768SecretKey(sk),
+            secret_key: sk,
         })
     }
 
@@ -181,7 +182,11 @@ impl MlKem768 {
         let status = unsafe {
             rivide_ml_kem_768_encaps(ct.as_mut_ptr(), ss.as_mut_ptr(), public_key.0.as_ptr())
         };
-        RivideError::from_status(status).map(|_| MlKem768EncapsResult {
+        if let Err(err) = RivideError::from_status(status) {
+            cleanse(&mut ss);
+            return Err(err);
+        }
+        Ok(MlKem768EncapsResult {
             ciphertext: ct,
             shared_secret: ss,
         })
@@ -197,7 +202,11 @@ impl MlKem768 {
         let status = unsafe {
             rivide_ml_kem_768_decaps(ss.as_mut_ptr(), ciphertext.as_ptr(), secret_key.0.as_ptr())
         };
-        RivideError::from_status(status).map(|_| ss)
+        if let Err(err) = RivideError::from_status(status) {
+            cleanse(&mut ss);
+            return Err(err);
+        }
+        Ok(ss)
     }
 
     /// Decapsulates a 32-byte shared secret into an RAII zeroizing `MlKemSharedSecret` container.
@@ -304,12 +313,13 @@ impl MlKem1024 {
     /// Generates a new post-quantum ML-KEM-1024 keypair.
     pub fn keypair() -> Result<MlKem1024KeyPair, RivideError> {
         let mut pk = [0u8; RIVIDE_ML_KEM_1024_PK_BYTES];
-        let mut sk = [0u8; RIVIDE_ML_KEM_1024_SK_BYTES];
+        let mut sk = MlKem1024SecretKey([0u8; RIVIDE_ML_KEM_1024_SK_BYTES]);
 
-        let status = unsafe { rivide_ml_kem_1024_keygen(pk.as_mut_ptr(), sk.as_mut_ptr()) };
-        RivideError::from_status(status).map(|_| MlKem1024KeyPair {
+        let status = unsafe { rivide_ml_kem_1024_keygen(pk.as_mut_ptr(), sk.0.as_mut_ptr()) };
+        RivideError::from_status(status)?;
+        Ok(MlKem1024KeyPair {
             public_key: MlKem1024PublicKey(pk),
-            secret_key: MlKem1024SecretKey(sk),
+            secret_key: sk,
         })
     }
 
@@ -323,7 +333,11 @@ impl MlKem1024 {
         let status = unsafe {
             rivide_ml_kem_1024_encaps(ct.as_mut_ptr(), ss.as_mut_ptr(), public_key.0.as_ptr())
         };
-        RivideError::from_status(status).map(|_| MlKem1024EncapsResult {
+        if let Err(err) = RivideError::from_status(status) {
+            cleanse(&mut ss);
+            return Err(err);
+        }
+        Ok(MlKem1024EncapsResult {
             ciphertext: ct,
             shared_secret: ss,
         })
@@ -339,7 +353,11 @@ impl MlKem1024 {
         let status = unsafe {
             rivide_ml_kem_1024_decaps(ss.as_mut_ptr(), ciphertext.as_ptr(), secret_key.0.as_ptr())
         };
-        RivideError::from_status(status).map(|_| ss)
+        if let Err(err) = RivideError::from_status(status) {
+            cleanse(&mut ss);
+            return Err(err);
+        }
+        Ok(ss)
     }
 
     /// Decapsulates a 32-byte shared secret into an RAII zeroizing `MlKemSharedSecret` container.

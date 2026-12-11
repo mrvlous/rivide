@@ -119,12 +119,13 @@ impl MlDsa65 {
     /// Generates a new post-quantum ML-DSA-65 signing keypair.
     pub fn keypair() -> Result<MlDsa65KeyPair, RivideError> {
         let mut pk = [0u8; RIVIDE_ML_DSA_65_PK_BYTES];
-        let mut sk = [0u8; RIVIDE_ML_DSA_65_SK_BYTES];
+        let mut sk = MlDsa65SecretKey([0u8; RIVIDE_ML_DSA_65_SK_BYTES]);
 
-        let status = unsafe { rivide_ml_dsa_65_keygen(pk.as_mut_ptr(), sk.as_mut_ptr()) };
-        RivideError::from_status(status).map(|_| MlDsa65KeyPair {
+        let status = unsafe { rivide_ml_dsa_65_keygen(pk.as_mut_ptr(), sk.0.as_mut_ptr()) };
+        RivideError::from_status(status)?;
+        Ok(MlDsa65KeyPair {
             public_key: MlDsa65PublicKey(pk),
-            secret_key: MlDsa65SecretKey(sk),
+            secret_key: sk,
         })
     }
 
@@ -265,12 +266,13 @@ impl MlDsa87 {
     /// Generates a new post-quantum ML-DSA-87 signing keypair.
     pub fn keypair() -> Result<MlDsa87KeyPair, RivideError> {
         let mut pk = [0u8; RIVIDE_ML_DSA_87_PK_BYTES];
-        let mut sk = [0u8; RIVIDE_ML_DSA_87_SK_BYTES];
+        let mut sk = MlDsa87SecretKey([0u8; RIVIDE_ML_DSA_87_SK_BYTES]);
 
-        let status = unsafe { rivide_ml_dsa_87_keygen(pk.as_mut_ptr(), sk.as_mut_ptr()) };
-        RivideError::from_status(status).map(|_| MlDsa87KeyPair {
+        let status = unsafe { rivide_ml_dsa_87_keygen(pk.as_mut_ptr(), sk.0.as_mut_ptr()) };
+        RivideError::from_status(status)?;
+        Ok(MlDsa87KeyPair {
             public_key: MlDsa87PublicKey(pk),
-            secret_key: MlDsa87SecretKey(sk),
+            secret_key: sk,
         })
     }
 
