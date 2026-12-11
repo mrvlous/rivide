@@ -54,6 +54,10 @@ jobs:
       - name: Static Code Analysis (Lint)
         run: make lint CC=${{ matrix.compiler }}
 
+      - name: Run Sanitizer Suite (ASan + UBSan)
+        if: matrix.compiler == 'clang'
+        run: make sanitize
+
   build-macos:
     name: Build & Test (macOS - Apple Clang)
     runs-on: macos-latest
@@ -126,6 +130,7 @@ jobs:
 
       - name: Build & Test Node.js Native Bindings
         run: |
+          cd bindings/node && npx --yes prettier --check . && cd ../..
           make node-build
           make node-test
 
@@ -145,10 +150,14 @@ jobs:
 
       - name: Install Rust ${{ matrix.toolchain }}
         uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
 
       - name: Build & Test Rust Crate
         working-directory: bindings/rust
         run: |
+          cargo fmt -- --check
+          cargo clippy --all-targets -- -D warnings
           cargo build --release
           cargo test --verbose
           cargo run --example kem_exchange
