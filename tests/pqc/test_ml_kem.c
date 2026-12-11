@@ -295,3 +295,25 @@ int test_ml_kem_768_invalid_sk_embedded_pk_coeffs(void) {
 
     return 0;
 }
+
+int test_ml_kem_1024_invalid_sk_embedded_pk_coeffs(void) {
+    uint8_t pk[RIVIDE_ML_KEM_1024_PK_BYTES];
+    uint8_t sk[RIVIDE_ML_KEM_1024_SK_BYTES];
+    uint8_t ct[RIVIDE_ML_KEM_1024_CT_BYTES];
+    uint8_t ss_encap[RIVIDE_ML_KEM_SS_BYTES];
+    uint8_t ss_decap[RIVIDE_ML_KEM_SS_BYTES];
+    size_t pk_offset = 384U * RIVIDE_ML_KEM_1024_K;
+    size_t h_pk_offset = pk_offset + RIVIDE_ML_KEM_1024_PK_BYTES;
+
+    ASSERT_OK(rivide_ml_kem_1024_keygen(pk, sk));
+    ASSERT_OK(rivide_ml_kem_1024_encaps(ct, ss_encap, pk));
+
+    /* Inject non-canonical coefficient >= 3329 into embedded pk and update H(pk) to match. */
+    sk[pk_offset] = 0xFF;
+    sk[pk_offset + 1] = 0x0F;
+    rivide_sha3_256(sk + h_pk_offset, sk + pk_offset, RIVIDE_ML_KEM_1024_PK_BYTES);
+
+    ASSERT_EQ(rivide_ml_kem_1024_decaps(ss_decap, ct, sk), RIVIDE_ERR_INVALID_PARAM);
+
+    return 0;
+}

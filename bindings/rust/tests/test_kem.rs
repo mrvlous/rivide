@@ -105,3 +105,18 @@ fn test_ml_kem_768_imported_sk_inconsistent_digest_rejected() {
         .expect_err("Decaps must reject inconsistent H(pk) in imported secret key");
     assert_eq!(err, rivide::RivideError::InvalidParameter);
 }
+
+#[test]
+fn test_ml_kem_1024_imported_sk_inconsistent_digest_rejected() {
+    let alice = MlKem1024::keypair().expect("ML-KEM-1024 KeyGen failed");
+    let bob = MlKem1024::encapsulate(&alice.public_key).expect("ML-KEM-1024 Encaps failed");
+
+    let mut sk_bytes = *alice.secret_key.as_bytes();
+    // Flip a bit in the cached H(pk) digest (offset = 384*4 + 1568 = 3104).
+    sk_bytes[3104] ^= 0x01;
+    let bad_sk = rivide::kem::MlKem1024SecretKey::from_bytes(sk_bytes);
+
+    let err = MlKem1024::decapsulate(&bob.ciphertext, &bad_sk)
+        .expect_err("Decaps must reject inconsistent H(pk) in imported secret key");
+    assert_eq!(err, rivide::RivideError::InvalidParameter);
+}

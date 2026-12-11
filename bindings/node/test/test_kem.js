@@ -84,3 +84,14 @@ test('ML-KEM-768: Reject Secret Key with Inconsistent Embedded Public-Key Digest
         mlKem768.decaps(bob.ciphertext, badSk);
     });
 });
+
+test('ML-KEM-1024: Reject Secret Key with Inconsistent Embedded Public-Key Digest', () => {
+    const alice = mlKem1024.keypair();
+    const bob = mlKem1024.encaps(alice.publicKey);
+    const badSk = Buffer.from(alice.secretKey);
+    badSk[3104] ^= 0x01; // Flip bit in cached H(pk)
+
+    assert.throws(() => {
+        mlKem1024.decaps(bob.ciphertext, badSk);
+    });
+});
