@@ -12,7 +12,12 @@ All notable changes to the **Rivide** Post-Quantum Cryptography library will be 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.2.0] - 2026-12-12
+
+### Changed
+- **Rust Crate Secret Type Semantics (Breaking)**:
+  - Removed derived `Clone` on `MlKem768SecretKey`, `MlKem1024SecretKey`, `MlDsa65SecretKey`, `MlDsa87SecretKey`, `MlKemSharedSecret`, keypair structs, and encapsulation results to prevent accidental duplication of sensitive key material; use explicit `.try_clone()` where needed.
+  - Replaced derived byte-slice `PartialEq` on secret wrappers with constant-time `ct_memcmp` comparison.
 
 ### Security & Fixed
 - **ML-KEM Decapsulation Key Consistency (FIPS 203 Section 7.3, Issue #1)**:

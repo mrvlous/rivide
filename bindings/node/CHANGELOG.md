@@ -12,6 +12,20 @@ All notable changes to the **`rivide`** Node.js native package will be documente
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-12
+
+### Security & Fixed
+
+- **Node-API Error-Path Zeroization & Const-Correctness**:
+    - Added `NAPI_CHECK_CLEANSE` and explicit `rivide_cleanse` calls on secret key and shared secret stack buffers across all failure paths in `napi_kem.c` and `napi_dsa.c`.
+    - Replaced string-literal cast for zero-length buffers in `napi_common.h` with a mutable zero-byte buffer.
+- **Inherited C Core & Validation Hardening**:
+    - Inherited FIPS 203 Section 7.3 embedded public-key digest (`H(pk)`) and coefficient validation in ML-KEM decapsulation, ML-DSA secret vector bounds checks, constant-time `rivide_ct_memcmp` barrier, and official NIST ACVP KAT validation.
+
+### Added
+
+- Negative ML-KEM-768 and ML-KEM-1024 tests in `test/test_kem.js` confirming rejection of secret keys with inconsistent embedded public-key digests.
+
 ## [1.1.7] - 2026-10-07
 
 ### Fixed

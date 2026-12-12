@@ -12,6 +12,21 @@ All notable changes to the **`rivide`** Rust crate will be documented in this fi
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] - 2026-12-12
+
+### Changed
+- **Constant-Time Equality & Explicit Secret Cloning (Breaking)**:
+  - Replaced derived `PartialEq` on `MlKem768SecretKey`, `MlKem1024SecretKey`, `MlDsa65SecretKey`, `MlDsa87SecretKey`, `MlKemSharedSecret`, keypair structs, and encapsulation results with constant-time `ct_memcmp` comparison.
+  - Removed derived `Clone` on secret key and shared secret wrappers to prevent accidental duplication of sensitive key material; added explicit `.try_clone()` methods instead.
+
+### Security & Fixed
+- **RAII Error-Path Cleansing & Inherited C Core Hardening**:
+  - Ensured `keypair()`, `encapsulate()`, and `decapsulate()` cleanse temporary secret key and shared secret buffers on FFI error paths.
+  - Inherited FIPS 203 Section 7.3 embedded public-key digest (`H(pk)`) and coefficient checks in ML-KEM decapsulation, ML-DSA secret vector bounds checks, constant-time `rivide_ct_memcmp` barrier, and official NIST ACVP KAT validation.
+
+### Added
+- Regression tests in `tests/test_kem.rs` for inconsistent imported secret key digests (ML-KEM-768 and ML-KEM-1024) and constant-time equality / `.try_clone()`.
+
 ## [1.1.7] - 2026-10-07
 
 ### Added
