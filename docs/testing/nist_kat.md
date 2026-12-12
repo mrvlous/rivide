@@ -5,9 +5,9 @@ Rivide Post-Quantum Cryptography Library
 Copyright (C) 2026 Moh. Ananda Firmansyah Putra
 -->
 
-# Testing: NIST Known Answer Test (KAT) & Reference Differential Validation
+# Testing: NIST Known Answer Test (KAT) & Official ACVP Validation
 
-Documentation for the byte-exact validation framework and differential verification against official NIST cryptographic test vectors.
+Documentation for the deterministic validation framework against official NIST cryptographic test vectors.
 
 ## 1. Execution
 
@@ -19,20 +19,20 @@ make kat
 
 ## 2. KAT Test Vectors Validated
 
-1. **SHA3-256 KAT**: Exact NIST CAVP message digest verification across standard test vector sets.
-2. **SHA3-512 KAT**: Exact NIST CAVP 512-bit message digest validation.
-3. **SHAKE-128 KAT**: Variable-length extendable-output function (XOF) CAVP validation.
-4. **SHAKE-256 KAT**: Variable-length XOF CAVP validation.
-5. **ML-KEM-768 KAT**: Exact keypair, ciphertext, and shared secret matching official NIST CAVP / FIPS 203 vectors.
-6. **ML-KEM-1024 KAT**: Byte-exact validation for Category 5 parameters.
-7. **ML-DSA-65 KAT**: Fixed-seed deterministic signature generation and validation matching NIST FIPS 204 vectors.
-8. **ML-DSA-87 KAT**: Deterministic signature validation for Category 5 parameters.
+1. **SHA3-256 KAT**: Exact NIST FIPS 202 message digest verification across standard test vector sets (`test_kat_sha3.c`).
+2. **SHA3-512 KAT**: Exact NIST FIPS 202 512-bit message digest validation (`test_kat_sha3.c`).
+3. **SHAKE-128 KAT**: Variable-length extendable-output function (XOF) validation (`test_kat_sha3.c`).
+4. **SHAKE-256 KAT**: Variable-length XOF validation (`test_kat_sha3.c`).
+5. **ML-KEM-768 ACVP KAT**: Official NIST ACVP (`ML-KEM-keyGen-FIPS203` and `ML-KEM-encapDecap-FIPS203`) deterministic keygen, encapsulation, decapsulation, and negative `encapsulationKeyCheck` / `decapsulationKeyCheck` validation (`test_kat_ml_kem.c`).
+6. **ML-KEM-1024 ACVP KAT**: Official NIST ACVP deterministic keygen, encapsulation, decapsulation, and negative key-check validation for Category 5 (`test_kat_ml_kem.c`).
+7. **ML-DSA-65 ACVP KAT**: Official NIST ACVP (`ML-DSA-keyGen-FIPS204`, `ML-DSA-sigGen-FIPS204`, `ML-DSA-sigVer-FIPS204`) deterministic keygen, pure empty-context deterministic signing, and negative signature verification (`test_kat_ml_dsa.c`).
+8. **ML-DSA-87 ACVP KAT**: Official NIST ACVP deterministic keygen, pure empty-context deterministic signing, and negative signature verification for Category 5 (`test_kat_ml_dsa.c`).
 
-## 3. Differential Reference Vector Comparison
+## 3. ACVP Vector Format & Deterministic Execution
 
-All KAT vectors in [`tests/kat/`](../../tests/kat/) are derived directly from the official **NIST Cryptographic Algorithm Validation Program (CAVP)** and post-quantum reference distribution datasets.
+All PQC vectors in [`tests/kat/vectors/`](../../tests/kat/vectors/) are extracted directly from the official **`usnistgov/ACVP-Server`** (`vsId 42`) JSON suites (`acvp_ml_kem_vectors.h`, `acvp_ml_dsa_vectors.h`).
 
 Each test case:
-- Parses pre-computed cryptographic test vector arrays containing hex-encoded seeds, message payloads, public keys, secret keys, ciphertexts, and signatures.
-- Executes the Rivide implementation under fixed PRNG seeds.
-- Asserts byte-exact equality across all resulting buffers using `rivide_ct_memcmp`.
+- Injects fixed ACVP entropy seeds (`d`, `z`, `m`, or `seed`) through `rivide_set_rng_callback` via `kat_rng_seed()` and restores the OS CSPRNG via `kat_rng_reset()` afterward.
+- Verifies compact outputs (shared secrets) byte-for-byte and verifies large outputs (`pk`, `sk`, `ct`, `sig`) against pre-computed `SHA3-256` digests to keep the repository lightweight.
+- Includes official negative ACVP vectors confirming invalid encapsulation/decapsulation keys and invalid signatures are rejected.
