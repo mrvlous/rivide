@@ -27,18 +27,6 @@
 #ifndef RIVIDE_H
 #define RIVIDE_H
 
-/** @brief Major version number. */
-#define RIVIDE_VERSION_MAJOR 1
-
-/** @brief Minor version number. */
-#define RIVIDE_VERSION_MINOR 1
-
-/** @brief Patch version number. */
-#define RIVIDE_VERSION_PATCH 7
-
-/** @brief Complete version string constant (e.g., "1.1.7"). */
-#define RIVIDE_VERSION_STRING "1.1.7"
-
 #include "crypto/sha3.h"
 #include "rivide_config.h"
 #include "rivide_types.h"
