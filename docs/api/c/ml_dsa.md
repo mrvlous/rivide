@@ -42,7 +42,7 @@ rivide_status_t rivide_ml_dsa_65_verify(
 ```
 
 - **`keygen`**: Generates a public key (`1952` bytes) and secret key (`4032` bytes).
-- **`sign`**: Generates signature (`3309` bytes) over `msg`.
+- **`sign`**: Generates deterministic signature (`3309` bytes) over `msg`. `*siglen` must be initialized to the `sig` buffer capacity (`>= 3309`); returns `RIVIDE_ERR_INVALID_PARAM` if `*siglen` is too small or `sk` fails secret-vector bounds validation.
 - **`verify`**: Verifies signature authenticity. Returns `RIVIDE_SUCCESS` (0) on valid signature, or `RIVIDE_ERR_VERIFICATION_FAILED` (-4) on invalid signature.
 
 ## 3. ML-DSA-87 Functions
@@ -68,5 +68,5 @@ rivide_status_t rivide_ml_dsa_87_verify(
 ```
 
 - **`keygen`**: Generates a public key (`2592` bytes) and secret key (`4896` bytes).
-- **`sign`**: Generates signature (`4627` bytes) over `msg`.
+- **`sign`**: Generates deterministic signature (`4627` bytes) over `msg`. `*siglen` must be initialized to the `sig` buffer capacity (`>= 4627`); returns `RIVIDE_ERR_INVALID_PARAM` if `*siglen` is too small or `sk` fails secret-vector bounds validation.
 - **`verify`**: Verifies signature authenticity. Returns `RIVIDE_SUCCESS` (0) on valid signature, or `RIVIDE_ERR_VERIFICATION_FAILED` (-4) on invalid signature.

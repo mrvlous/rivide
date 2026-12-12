@@ -29,8 +29,8 @@ rivide_status_t rivide_ml_kem_768_decaps(uint8_t *ss, const uint8_t *ct, const u
 ```
 
 - **`keygen`**: Generates a public key (`1184` bytes) and secret key (`2400` bytes).
-- **`encaps`**: Generates a ciphertext (`1088` bytes) and shared secret (`32` bytes) using public key.
-- **`decaps`**: Decapsulates the shared secret (`32` bytes) from ciphertext in constant time.
+- **`encaps`**: Generates a ciphertext (`1088` bytes) and shared secret (`32` bytes) using `pk`. Returns `RIVIDE_ERR_INVALID_PARAM` if `pk` fails the FIPS 203 Section 7.2 coefficient check (`< 3329`).
+- **`decaps`**: Decapsulates the shared secret (`32` bytes) from ciphertext in constant time. Returns `RIVIDE_ERR_INVALID_PARAM` if `sk` fails FIPS 203 Section 7.3 validation (non-canonical `s_hat`/`t_hat` coefficients or inconsistent embedded public-key digest `H(pk)`).
 
 ## 3. ML-KEM-1024 Functions
 
@@ -39,3 +39,7 @@ rivide_status_t rivide_ml_kem_1024_keygen(uint8_t *pk, uint8_t *sk);
 rivide_status_t rivide_ml_kem_1024_encaps(uint8_t *ct, uint8_t *ss, const uint8_t *pk);
 rivide_status_t rivide_ml_kem_1024_decaps(uint8_t *ss, const uint8_t *ct, const uint8_t *sk);
 ```
+
+- **`keygen`**: Generates a public key (`1568` bytes) and secret key (`3168` bytes).
+- **`encaps`**: Generates a ciphertext (`1568` bytes) and shared secret (`32` bytes) using `pk`. Returns `RIVIDE_ERR_INVALID_PARAM` if `pk` fails the FIPS 203 Section 7.2 coefficient check (`< 3329`).
+- **`decaps`**: Decapsulates the shared secret (`32` bytes) from ciphertext in constant time. Returns `RIVIDE_ERR_INVALID_PARAM` if `sk` fails FIPS 203 Section 7.3 validation (non-canonical `s_hat`/`t_hat` coefficients or inconsistent embedded public-key digest `H(pk)`).

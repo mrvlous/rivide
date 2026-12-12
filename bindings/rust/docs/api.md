@@ -93,7 +93,8 @@ Decapsulates the 32-byte shared secret into an RAII zeroizing [`MlKemSharedSecre
 ### `MlKemSharedSecret`
 RAII container wrapping a 32-byte quantum-safe shared secret (`[u8; 32]`).
 - Automatically wiped from memory using `cleanse` on drop.
-- Implements `Deref<Target = [u8; 32]>`, `AsRef<[u8]>`, `PartialEq`, and `Debug` with `[REDACTED]`.
+- Implements `Deref<Target = [u8; 32]>`, `AsRef<[u8]>`, constant-time `PartialEq`/`Eq` via `ct_memcmp`, and `Debug` with `[REDACTED]`.
+- Omits `Clone` across all secret key and shared secret wrappers to prevent accidental duplication of sensitive key material; use `.try_clone()` when an explicit copy is needed.
 - Can be constructed from a raw byte array via `MlKemSharedSecret::from_bytes([u8; 32])` or accessed via `.as_bytes()`.
 
 ## Digital Signature Algorithm (`rivide::dsa`)
