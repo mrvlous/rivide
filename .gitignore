@@ -38,9 +38,14 @@ simd_vector_example
 # libFuzzer executables, corpora, and crash artifacts
 fuzz_ml_kem_decaps
 fuzz_ml_dsa_verify
+fuzz_ml_dsa_sign
 fuzz_aes_gcm
 fuzz_sha3
+fuzz_ntt
 corpus*/
+!fuzz/corpus/
+!fuzz/corpus/*/
+!fuzz/corpus/*/seed_01
 crash-*
 leak-*
 timeout-*

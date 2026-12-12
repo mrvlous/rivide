@@ -232,6 +232,7 @@ if(RIVIDE_BUILD_FUZZERS)
     set(FUZZ_TARGETS
         fuzz_ml_kem_decaps
         fuzz_ml_dsa_verify
+        fuzz_ml_dsa_sign
         fuzz_aes_gcm
         fuzz_sha3
         fuzz_ntt
