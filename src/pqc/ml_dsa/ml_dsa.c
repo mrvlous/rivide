@@ -474,8 +474,8 @@ cleanup:
  */
 static rivide_status_t ml_dsa_verify_internal(const uint8_t *sig, size_t siglen, const uint8_t *msg,
                                               size_t msglen, const uint8_t *pk, int k, int l,
-                                              int32_t gamma1, int32_t gamma2, unsigned int tau,
-                                              int omega, size_t ctilde_bytes) {
+                                              int eta, int32_t gamma1, int32_t gamma2,
+                                              unsigned int tau, int omega, size_t ctilde_bytes) {
     uint8_t rho[32], tr[64], mu[64];
     dsa_polyveck_t t1, h, w1_prime;
     dsa_polyvecl_t z;
@@ -487,7 +487,8 @@ static rivide_status_t ml_dsa_verify_internal(const uint8_t *sig, size_t siglen,
     int32_t beta;
     rivide_status_t status = RIVIDE_SUCCESS;
 
-    if (!sig || !pk || (msglen > 0 && !msg) || k <= 0 || k > DSA_K_MAX || l <= 0 || l > DSA_L_MAX) {
+    if (!sig || !pk || (msglen > 0 && !msg) || k <= 0 || k > DSA_K_MAX || l <= 0 || l > DSA_L_MAX ||
+        (eta != 2 && eta != 4)) {
         return (!sig || !pk || (msglen > 0 && !msg)) ? RIVIDE_ERR_NULL_PTR
                                                      : RIVIDE_ERR_INVALID_PARAM;
     }
@@ -536,10 +537,7 @@ static rivide_status_t ml_dsa_verify_internal(const uint8_t *sig, size_t siglen,
     }
 
     /* Check ||z||_inf < gamma1 - beta. */
-    beta = (int32_t)tau * RIVIDE_ML_DSA_65_ETA; /* Use appropriate eta. */
-    if (k == 8) {
-        beta = (int32_t)tau * RIVIDE_ML_DSA_87_ETA;
-    }
+    beta = (int32_t)tau * eta;
     for (i = 0; i < l; i++) {
         if (dsa_poly_chknorm(&z.vec[i], gamma1 - beta)) {
             status = RIVIDE_ERR_VERIFICATION_FAILED;
@@ -684,7 +682,7 @@ rivide_status_t rivide_ml_dsa_65_verify(const uint8_t *sig, size_t siglen, const
         return RIVIDE_ERR_VERIFICATION_FAILED;
     }
     return ml_dsa_verify_internal(sig, siglen, msg, msglen, pk, RIVIDE_ML_DSA_65_K,
-                                  RIVIDE_ML_DSA_65_L, RIVIDE_ML_DSA_65_GAMMA1,
+                                  RIVIDE_ML_DSA_65_L, RIVIDE_ML_DSA_65_ETA, RIVIDE_ML_DSA_65_GAMMA1,
                                   RIVIDE_ML_DSA_65_GAMMA2, RIVIDE_ML_DSA_TAU_65,
                                   RIVIDE_ML_DSA_65_OMEGA, RIVIDE_ML_DSA_65_CTILDEBYTES);
 }
@@ -710,7 +708,7 @@ rivide_status_t rivide_ml_dsa_87_verify(const uint8_t *sig, size_t siglen, const
         return RIVIDE_ERR_VERIFICATION_FAILED;
     }
     return ml_dsa_verify_internal(sig, siglen, msg, msglen, pk, RIVIDE_ML_DSA_87_K,
-                                  RIVIDE_ML_DSA_87_L, RIVIDE_ML_DSA_87_GAMMA1,
+                                  RIVIDE_ML_DSA_87_L, RIVIDE_ML_DSA_87_ETA, RIVIDE_ML_DSA_87_GAMMA1,
                                   RIVIDE_ML_DSA_87_GAMMA2, RIVIDE_ML_DSA_TAU_87,
                                   RIVIDE_ML_DSA_87_OMEGA, RIVIDE_ML_DSA_87_CTILDEBYTES);
 }
