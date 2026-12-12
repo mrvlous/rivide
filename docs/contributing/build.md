@@ -35,6 +35,9 @@ make run-examples
 # Compile LLVM libFuzzer targets using Clang
 make fuzz CC=clang
 
+# Build and run tests, KAT, and examples under ASan & UBSan
+make sanitize
+
 # Compile Node-API native bindings addon
 make node-build
 
@@ -55,6 +58,9 @@ make rust-examples
 
 # Run Rust runtime performance benchmarks
 make rust-bench
+
+# Package Rust crate for crates.io with bundled C source
+make rust-pack
 
 # Check code formatting compliance
 make check-format

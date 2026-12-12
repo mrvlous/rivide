@@ -93,7 +93,7 @@ To experimentally prove the absence of timing side-channels, Rivide includes a d
 4. **Welch's t-Statistic Evaluation**:
    $$t = \frac{\bar{x}_0 - \bar{x}_1}{\sqrt{\frac{s_0^2}{n_0} + \frac{s_1^2}{n_1}}}$$
    - **Null Hypothesis ($H_0$)**: Execution distributions of Class 0 and Class 1 are identical.
-   - **Threshold**: $|t| < 4.5$. A value below $4.5$ proves with $p > 10^{-5}$ confidence that no statistically significant timing difference exists.
+   - **Threshold**: $|t| < 4.5$. Values below $4.5$ indicate that no statistically significant timing difference was detected under this harness (at approximately the $10^{-5}$ two-tailed significance level).
 
 ### Verified Cryptographic Primitives
 
