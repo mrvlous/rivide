@@ -26,17 +26,44 @@ int g_kat_run = 0;
 int g_kat_passed = 0;
 int g_kat_failed = 0;
 
+static const uint8_t *g_kat_rng_buf = NULL;
+static size_t g_kat_rng_len = 0;
+static size_t g_kat_rng_pos = 0;
+
+static rivide_status_t kat_deterministic_rng(uint8_t *buf, size_t len) {
+    if (!buf || !g_kat_rng_buf || (g_kat_rng_len - g_kat_rng_pos) < len) {
+        return RIVIDE_ERR_RNG_FAILURE;
+    }
+    memcpy(buf, g_kat_rng_buf + g_kat_rng_pos, len);
+    g_kat_rng_pos += len;
+    return RIVIDE_SUCCESS;
+}
+
+void kat_rng_seed(const uint8_t *buf, size_t len) {
+    g_kat_rng_buf = buf;
+    g_kat_rng_len = len;
+    g_kat_rng_pos = 0;
+    rivide_set_rng_callback(kat_deterministic_rng);
+}
+
+void kat_rng_reset(void) {
+    rivide_reset_rng_callback();
+    g_kat_rng_buf = NULL;
+    g_kat_rng_len = 0;
+    g_kat_rng_pos = 0;
+}
+
 /* External test declarations from KAT sub-modules. */
 extern int kat_sha3_256_nist_vectors(void);
 extern int kat_sha3_512_nist_vectors(void);
 extern int kat_shake128_nist_vectors(void);
 extern int kat_shake256_nist_vectors(void);
 
-extern int kat_ml_kem_768_functional_vector(void);
-extern int kat_ml_kem_1024_functional_vector(void);
+extern int kat_ml_kem_768_acvp_vectors(void);
+extern int kat_ml_kem_1024_acvp_vectors(void);
 
-extern int kat_ml_dsa_65_functional_vector(void);
-extern int kat_ml_dsa_87_functional_vector(void);
+extern int kat_ml_dsa_65_acvp_vectors(void);
+extern int kat_ml_dsa_87_acvp_vectors(void);
 
 int main(void) {
     rivide_status_t status;
@@ -55,13 +82,13 @@ int main(void) {
     RUN_KAT(kat_shake128_nist_vectors);
     RUN_KAT(kat_shake256_nist_vectors);
 
-    printf("\nNIST FIPS 203 ML-KEM KAT Vectors:\n");
-    RUN_KAT(kat_ml_kem_768_functional_vector);
-    RUN_KAT(kat_ml_kem_1024_functional_vector);
+    printf("\nNIST FIPS 203 ML-KEM ACVP KAT Vectors:\n");
+    RUN_KAT(kat_ml_kem_768_acvp_vectors);
+    RUN_KAT(kat_ml_kem_1024_acvp_vectors);
 
-    printf("\nNIST FIPS 204 ML-DSA KAT Vectors:\n");
-    RUN_KAT(kat_ml_dsa_65_functional_vector);
-    RUN_KAT(kat_ml_dsa_87_functional_vector);
+    printf("\nNIST FIPS 204 ML-DSA ACVP KAT Vectors:\n");
+    RUN_KAT(kat_ml_dsa_65_acvp_vectors);
+    RUN_KAT(kat_ml_dsa_87_acvp_vectors);
 
     printf("\nKAT Results: %d/%d passed, %d failed\n", g_kat_passed, g_kat_run, g_kat_failed);
 
