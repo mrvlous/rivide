@@ -61,7 +61,7 @@ Rivide is a zero-allocation, constant-time-oriented C99 post-quantum cryptograph
 
 ### 7. [Quality Assurance & Testing](testing/unit_tests.md)
 - **[Automated Unit Tests](testing/unit_tests.md)**: Unit test suite execution via `make test`.
-- **[NIST Known Answer Tests (KAT)](testing/nist_kat.md)**: Byte-exact CAVP test vector validation via `make kat`.
+- **[NIST Known Answer Tests (KAT)](testing/nist_kat.md)**: Official NIST ACVP and FIPS 202 KAT vector validation via `make kat`.
 - **[Statistical Timing Verification](security/constant_time.md#3-statistical-timing-leakage-verification-dudect-methodology)**: Dudect Welch's t-test statistical side-channel verification via `make timing`.
 - **[LLVM libFuzzer Fuzzing](testing/fuzzing.md)**: Continuous coverage-guided fuzzing targets via `make fuzz`.
 
