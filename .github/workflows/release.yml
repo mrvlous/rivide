@@ -34,7 +34,7 @@ jobs:
         run: tar -czvf rivide-linux-x86_64.tar.gz -C build librivide.a librivide.so -C ../ include/
 
       - name: Upload Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: rivide-linux-x86_64
           path: rivide-linux-x86_64.tar.gz
@@ -56,7 +56,7 @@ jobs:
         run: tar -czvf rivide-macos-arm64.tar.gz -C build librivide.a librivide.dylib -C ../ include/
 
       - name: Upload Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: rivide-macos-arm64
           path: rivide-macos-arm64.tar.gz
@@ -83,7 +83,7 @@ jobs:
           cd release-pkg && (7z a ../rivide-windows-x64.zip * 2>/dev/null || zip -r ../rivide-windows-x64.zip * 2>/dev/null || powershell Compress-Archive -Path '*' -DestinationPath '../rivide-windows-x64.zip')
 
       - name: Upload Artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: rivide-windows-x64
           path: rivide-windows-x64.zip
