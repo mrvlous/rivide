@@ -8,7 +8,7 @@ Copyright (C) 2026 Moh. Ananda Firmansyah Putra
 # Rivide: Post-Quantum Cryptography Rust Crate
 
 [![Crates.io](https://img.shields.io/crates/v/rivide.svg?logo=rust&logoColor=white)](https://crates.io/crates/rivide)
-[![Version](https://img.shields.io/badge/Version-v1.1.7-informational.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-v1.2.0-informational.svg)](CHANGELOG.md)
 [![Documentation](https://docs.rs/rivide/badge.svg)](https://docs.rs/rivide)
 [![CI](https://github.com/mrvlous/rivide/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mrvlous/rivide/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/mrvlous/rivide/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/mrvlous/rivide/actions/workflows/codeql.yml)
@@ -59,7 +59,7 @@ Or add it directly to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-rivide = "1.1.7"
+rivide = "1.2.0"
 ```
 
 ### 2. Building from Source
@@ -194,7 +194,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ## Security, Audit Status, & Responsible Use
 
-- **Third-Party Audit Status**: Rivide is an independent post-quantum cryptography library. **As of version 1.1.7, Rivide has NOT yet undergone a formal commercial third-party security audit**. Independent peer review, formal verification, and academic scrutiny are warmly welcomed.
+- **Third-Party Audit Status**: Rivide is an independent post-quantum cryptography library. **As of version 1.2.0, Rivide has NOT yet undergone a formal commercial third-party security audit**. Independent peer review, formal verification, and academic scrutiny are warmly welcomed.
 - **Safety Guarantees**: Built upon a C core that guarantees **0 dynamic memory allocations (0 malloc)**, automated volatile memory cleansing (`rivide_cleanse` and Rust RAII `Drop` zeroization on [`MlKemSharedSecret`](src/kem.rs)), 100% official NIST KAT vector conformity, and constant-time execution verified via Dudect statistical leakage testing.
 - **Production Recommendation**: We strongly encourage employing **Hybrid Cryptography** (e.g. ML-KEM-768 with classical AES-256-GCM or X25519) as recommended by NIST, BSI, and ANSSI during the post-quantum transition.
 

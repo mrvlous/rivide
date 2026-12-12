@@ -8,7 +8,7 @@ Copyright (C) 2026 Moh. Ananda Firmansyah Putra
 # Rivide: Post-Quantum Cryptography Node.js Bindings
 
 [![npm version](https://img.shields.io/npm/v/rivide.svg?logo=npm&logoColor=white)](https://www.npmjs.com/package/rivide)
-[![Version](https://img.shields.io/badge/Version-v1.1.7-informational.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-v1.2.0-informational.svg)](CHANGELOG.md)
 [![CI](https://github.com/mrvlous/rivide/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mrvlous/rivide/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/mrvlous/rivide/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/mrvlous/rivide/actions/workflows/codeql.yml)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D16.0.0-brightgreen.svg?logo=node.js&logoColor=white)](https://nodejs.org)
@@ -200,7 +200,7 @@ utils.cleanse(serverKey);
 
 ## Security, Audit Status, & Responsible Use
 
-- **Third-Party Audit Status**: Rivide is an independent post-quantum cryptography library. **As of version 1.1.7, Rivide has NOT yet undergone a formal commercial third-party security audit**. Independent peer review, formal verification, and academic scrutiny are warmly welcomed.
+- **Third-Party Audit Status**: Rivide is an independent post-quantum cryptography library. **As of version 1.2.0, Rivide has NOT yet undergone a formal commercial third-party security audit**. Independent peer review, formal verification, and academic scrutiny are warmly welcomed.
 - **Safety Guarantees**: Powered by a C core guaranteeing **0 dynamic memory allocations (0 malloc)**, 100% official NIST KAT vector conformity, non-elidable volatile memory cleansing (`utils.cleanse()`), and constant-time execution verified via Dudect statistical leakage testing.
 - **Production Recommendation**: We strongly encourage deploying **Hybrid Cryptography** (e.g. ML-KEM-768 with classical AES-256-GCM) as recommended by NIST, BSI, and ANSSI during the post-quantum transition.
 
