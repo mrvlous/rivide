@@ -31,13 +31,13 @@
 #define RIVIDE_VERSION_MAJOR 1
 
 /** @brief Minor version number. */
-#define RIVIDE_VERSION_MINOR 1
+#define RIVIDE_VERSION_MINOR 2
 
 /** @brief Patch version number. */
-#define RIVIDE_VERSION_PATCH 7
+#define RIVIDE_VERSION_PATCH 0
 
 /** @brief Complete version string constant. */
-#define RIVIDE_VERSION_STRING "1.1.7"
+#define RIVIDE_VERSION_STRING "1.2.0"
 
 /**
  * @defgroup config_feature_flags Feature Flags
