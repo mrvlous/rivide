@@ -111,4 +111,14 @@ static inline int kat_hex_to_bytes(uint8_t *out, const char *hex, size_t len) {
     return 0;
 }
 
+/**
+ * @brief Install a deterministic RNG buffer via rivide_set_rng_callback for ACVP KATs.
+ */
+void kat_rng_seed(const uint8_t *buf, size_t len);
+
+/**
+ * @brief Restore the default OS CSPRNG after deterministic KAT execution.
+ */
+void kat_rng_reset(void);
+
 #endif /* RIVIDE_TEST_KAT_HARNESS_H */
