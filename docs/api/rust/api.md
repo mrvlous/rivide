@@ -26,9 +26,11 @@ use rivide::{
 - `MlKem768::keypair() -> Result<MlKem768KeyPair, RivideError>`
 - `MlKem768::encapsulate(public_key: &MlKem768PublicKey) -> Result<MlKem768EncapsResult, RivideError>`
 - `MlKem768::decapsulate(ciphertext: &[u8; 1088], secret_key: &MlKem768SecretKey) -> Result<[u8; 32], RivideError>`
+- `MlKem768::decapsulate_secret(ciphertext: &[u8; 1088], secret_key: &MlKem768SecretKey) -> Result<MlKemSharedSecret, RivideError>` (recommended: wraps the shared secret in an RAII zeroizing container)
 - `MlKem1024::keypair() -> Result<MlKem1024KeyPair, RivideError>`
 - `MlKem1024::encapsulate(public_key: &MlKem1024PublicKey) -> Result<MlKem1024EncapsResult, RivideError>`
 - `MlKem1024::decapsulate(ciphertext: &[u8; 1568], secret_key: &MlKem1024SecretKey) -> Result<[u8; 32], RivideError>`
+- `MlKem1024::decapsulate_secret(ciphertext: &[u8; 1568], secret_key: &MlKem1024SecretKey) -> Result<MlKemSharedSecret, RivideError>`
 
 ## 3. Digital Signatures (`rivide::dsa`)
 
@@ -39,6 +41,8 @@ use rivide::{
 - `MlDsa87::sign(message: &[u8], secret_key: &MlDsa87SecretKey) -> Result<MlDsa87Signature, RivideError>`
 - `MlDsa87::verify(signature: &MlDsa87Signature, message: &[u8], public_key: &MlDsa87PublicKey) -> bool`
 
-## 4. RAII Drop Safety
+## 4. RAII Drop Safety, Constant-Time Equality & Secret Cloning
 
-All secret key structures (`MlKem768SecretKey`, `MlKem1024SecretKey`, `MlDsa65SecretKey`, `MlDsa87SecretKey`) implement `Drop` and automatically invoke `rivide_cleanse` when leaving scope.
+- All secret key and shared secret wrappers (`MlKem768SecretKey`, `MlKem1024SecretKey`, `MlDsa65SecretKey`, `MlDsa87SecretKey`, `MlKemSharedSecret`) implement `Drop` and automatically invoke `rivide_cleanse` when leaving scope.
+- Secret types implement `PartialEq` and `Eq` using `ct_memcmp` instead of derived byte-slice comparisons so equality checks do not short-circuit on the first differing byte.
+- Secret types omit `Clone` to prevent accidental duplication of sensitive key material; use `.try_clone()` when an explicit copy is required.
