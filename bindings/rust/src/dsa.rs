@@ -48,7 +48,8 @@ impl std::fmt::Debug for MlDsa65PublicKey {
 /// ML-DSA-65 Secret Key (4032 bytes).
 ///
 /// Automatically cleansed from memory on drop.
-#[derive(Clone, PartialEq, Eq)]
+/// Implements constant-time equality comparison and omits `Clone` to avoid
+/// accidental duplication of secret material.
 pub struct MlDsa65SecretKey([u8; RIVIDE_ML_DSA_65_SK_BYTES]);
 
 impl MlDsa65SecretKey {
@@ -59,7 +60,20 @@ impl MlDsa65SecretKey {
     pub fn as_bytes(&self) -> &[u8; RIVIDE_ML_DSA_65_SK_BYTES] {
         &self.0
     }
+
+    /// Explicitly duplicates the secret key bytes into a new zeroizing wrapper.
+    pub fn try_clone(&self) -> Self {
+        Self(self.0)
+    }
 }
+
+impl PartialEq for MlDsa65SecretKey {
+    fn eq(&self, other: &Self) -> bool {
+        crate::utils::ct_memcmp(&self.0, &other.0) == 0
+    }
+}
+
+impl Eq for MlDsa65SecretKey {}
 
 impl AsRef<[u8]> for MlDsa65SecretKey {
     fn as_ref(&self) -> &[u8] {
@@ -80,7 +94,7 @@ impl std::fmt::Debug for MlDsa65SecretKey {
 }
 
 /// ML-DSA-65 Keypair.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Debug, PartialEq, Eq)]
 pub struct MlDsa65KeyPair {
     pub public_key: MlDsa65PublicKey,
     pub secret_key: MlDsa65SecretKey,
@@ -195,7 +209,10 @@ impl std::fmt::Debug for MlDsa87PublicKey {
 }
 
 /// ML-DSA-87 Secret Key (4896 bytes).
-#[derive(Clone, PartialEq, Eq)]
+///
+/// Automatically cleansed from memory on drop.
+/// Implements constant-time equality comparison and omits `Clone` to avoid
+/// accidental duplication of secret material.
 pub struct MlDsa87SecretKey([u8; RIVIDE_ML_DSA_87_SK_BYTES]);
 
 impl MlDsa87SecretKey {
@@ -206,7 +223,20 @@ impl MlDsa87SecretKey {
     pub fn as_bytes(&self) -> &[u8; RIVIDE_ML_DSA_87_SK_BYTES] {
         &self.0
     }
+
+    /// Explicitly duplicates the secret key bytes into a new zeroizing wrapper.
+    pub fn try_clone(&self) -> Self {
+        Self(self.0)
+    }
 }
+
+impl PartialEq for MlDsa87SecretKey {
+    fn eq(&self, other: &Self) -> bool {
+        crate::utils::ct_memcmp(&self.0, &other.0) == 0
+    }
+}
+
+impl Eq for MlDsa87SecretKey {}
 
 impl AsRef<[u8]> for MlDsa87SecretKey {
     fn as_ref(&self) -> &[u8] {
@@ -227,7 +257,7 @@ impl std::fmt::Debug for MlDsa87SecretKey {
 }
 
 /// ML-DSA-87 Keypair.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Debug, PartialEq, Eq)]
 pub struct MlDsa87KeyPair {
     pub public_key: MlDsa87PublicKey,
     pub secret_key: MlDsa87SecretKey,

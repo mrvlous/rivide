@@ -50,7 +50,8 @@ impl std::fmt::Debug for MlKem768PublicKey {
 /// ML-KEM-768 Secret Key (2400 bytes).
 ///
 /// Automatically cleansed from memory using `rivide_cleanse` on drop.
-#[derive(Clone, PartialEq, Eq)]
+/// Implements constant-time equality comparison and omits `Clone` to avoid
+/// accidental duplication of secret material.
 pub struct MlKem768SecretKey([u8; RIVIDE_ML_KEM_768_SK_BYTES]);
 
 impl MlKem768SecretKey {
@@ -63,7 +64,20 @@ impl MlKem768SecretKey {
     pub fn as_bytes(&self) -> &[u8; RIVIDE_ML_KEM_768_SK_BYTES] {
         &self.0
     }
+
+    /// Explicitly duplicates the secret key bytes into a new zeroizing wrapper.
+    pub fn try_clone(&self) -> Self {
+        Self(self.0)
+    }
 }
+
+impl PartialEq for MlKem768SecretKey {
+    fn eq(&self, other: &Self) -> bool {
+        crate::utils::ct_memcmp(&self.0, &other.0) == 0
+    }
+}
+
+impl Eq for MlKem768SecretKey {}
 
 impl AsRef<[u8]> for MlKem768SecretKey {
     fn as_ref(&self) -> &[u8] {
@@ -84,18 +98,26 @@ impl std::fmt::Debug for MlKem768SecretKey {
 }
 
 /// ML-KEM-768 Keypair containing public and secret keys.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Debug, PartialEq, Eq)]
 pub struct MlKem768KeyPair {
     pub public_key: MlKem768PublicKey,
     pub secret_key: MlKem768SecretKey,
 }
 
 /// ML-KEM-768 Encapsulation Result containing ciphertext and 32-byte shared secret.
-#[derive(Clone, PartialEq, Eq)]
 pub struct MlKem768EncapsResult {
     pub ciphertext: [u8; RIVIDE_ML_KEM_768_CT_BYTES],
     pub shared_secret: [u8; RIVIDE_ML_KEM_768_SS_BYTES],
 }
+
+impl PartialEq for MlKem768EncapsResult {
+    fn eq(&self, other: &Self) -> bool {
+        self.ciphertext == other.ciphertext
+            && crate::utils::ct_memcmp(&self.shared_secret, &other.shared_secret) == 0
+    }
+}
+
+impl Eq for MlKem768EncapsResult {}
 
 impl Drop for MlKem768EncapsResult {
     fn drop(&mut self) {
@@ -114,7 +136,6 @@ impl std::fmt::Debug for MlKem768EncapsResult {
 }
 
 /// ML-KEM 32-byte shared secret with automatic RAII zeroization on drop.
-#[derive(Clone, PartialEq, Eq)]
 pub struct MlKemSharedSecret(pub [u8; 32]);
 
 impl MlKemSharedSecret {
@@ -127,7 +148,20 @@ impl MlKemSharedSecret {
     pub fn as_bytes(&self) -> &[u8; 32] {
         &self.0
     }
+
+    /// Explicitly duplicates the shared secret into a new zeroizing container.
+    pub fn try_clone(&self) -> Self {
+        Self(self.0)
+    }
 }
+
+impl PartialEq for MlKemSharedSecret {
+    fn eq(&self, other: &Self) -> bool {
+        crate::utils::ct_memcmp(&self.0, &other.0) == 0
+    }
+}
+
+impl Eq for MlKemSharedSecret {}
 
 impl AsRef<[u8]> for MlKemSharedSecret {
     fn as_ref(&self) -> &[u8] {
@@ -193,6 +227,9 @@ impl MlKem768 {
     }
 
     /// Decapsulates a 32-byte shared secret from a ciphertext using a secret key.
+    ///
+    /// Returns a raw `[u8; 32]` array; prefer [`Self::decapsulate_secret`] for automatic RAII
+    /// zeroization when the shared secret goes out of scope.
     pub fn decapsulate(
         ciphertext: &[u8; RIVIDE_ML_KEM_768_CT_BYTES],
         secret_key: &MlKem768SecretKey,
@@ -245,7 +282,10 @@ impl std::fmt::Debug for MlKem1024PublicKey {
 }
 
 /// ML-KEM-1024 Secret Key (3168 bytes).
-#[derive(Clone, PartialEq, Eq)]
+///
+/// Automatically cleansed from memory using `rivide_cleanse` on drop.
+/// Implements constant-time equality comparison and omits `Clone` to avoid
+/// accidental duplication of secret material.
 pub struct MlKem1024SecretKey([u8; RIVIDE_ML_KEM_1024_SK_BYTES]);
 
 impl MlKem1024SecretKey {
@@ -256,7 +296,20 @@ impl MlKem1024SecretKey {
     pub fn as_bytes(&self) -> &[u8; RIVIDE_ML_KEM_1024_SK_BYTES] {
         &self.0
     }
+
+    /// Explicitly duplicates the secret key bytes into a new zeroizing wrapper.
+    pub fn try_clone(&self) -> Self {
+        Self(self.0)
+    }
 }
+
+impl PartialEq for MlKem1024SecretKey {
+    fn eq(&self, other: &Self) -> bool {
+        crate::utils::ct_memcmp(&self.0, &other.0) == 0
+    }
+}
+
+impl Eq for MlKem1024SecretKey {}
 
 impl AsRef<[u8]> for MlKem1024SecretKey {
     fn as_ref(&self) -> &[u8] {
@@ -277,18 +330,26 @@ impl std::fmt::Debug for MlKem1024SecretKey {
 }
 
 /// ML-KEM-1024 Keypair containing public and secret keys.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Debug, PartialEq, Eq)]
 pub struct MlKem1024KeyPair {
     pub public_key: MlKem1024PublicKey,
     pub secret_key: MlKem1024SecretKey,
 }
 
 /// ML-KEM-1024 Encapsulation Result.
-#[derive(Clone, PartialEq, Eq)]
 pub struct MlKem1024EncapsResult {
     pub ciphertext: [u8; RIVIDE_ML_KEM_1024_CT_BYTES],
     pub shared_secret: [u8; RIVIDE_ML_KEM_1024_SS_BYTES],
 }
+
+impl PartialEq for MlKem1024EncapsResult {
+    fn eq(&self, other: &Self) -> bool {
+        self.ciphertext == other.ciphertext
+            && crate::utils::ct_memcmp(&self.shared_secret, &other.shared_secret) == 0
+    }
+}
+
+impl Eq for MlKem1024EncapsResult {}
 
 impl Drop for MlKem1024EncapsResult {
     fn drop(&mut self) {
@@ -344,6 +405,9 @@ impl MlKem1024 {
     }
 
     /// Decapsulates a 32-byte shared secret from an ML-KEM-1024 ciphertext.
+    ///
+    /// Returns a raw `[u8; 32]` array; prefer [`Self::decapsulate_secret`] for automatic RAII
+    /// zeroization when the shared secret goes out of scope.
     pub fn decapsulate(
         ciphertext: &[u8; RIVIDE_ML_KEM_1024_CT_BYTES],
         secret_key: &MlKem1024SecretKey,

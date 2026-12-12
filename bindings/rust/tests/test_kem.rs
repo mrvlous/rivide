@@ -120,3 +120,20 @@ fn test_ml_kem_1024_imported_sk_inconsistent_digest_rejected() {
         .expect_err("Decaps must reject inconsistent H(pk) in imported secret key");
     assert_eq!(err, rivide::RivideError::InvalidParameter);
 }
+
+#[test]
+fn test_ml_kem_secret_ct_equality_and_try_clone() {
+    let kp = MlKem768::keypair().expect("ML-KEM-768 KeyGen failed");
+    let cloned_sk = kp.secret_key.try_clone();
+    assert!(kp.secret_key == cloned_sk);
+
+    let mut diff_bytes = *kp.secret_key.as_bytes();
+    diff_bytes[0] ^= 0x01;
+    let other_sk = rivide::kem::MlKem768SecretKey::from_bytes(diff_bytes);
+    assert!(kp.secret_key != other_sk);
+
+    let ss1 = rivide::kem::MlKemSharedSecret::from_bytes([0x42; 32]);
+    let ss2 = ss1.try_clone();
+    assert!(ss1 == ss2);
+    assert!(ss1 != rivide::kem::MlKemSharedSecret::from_bytes([0x43; 32]));
+}
