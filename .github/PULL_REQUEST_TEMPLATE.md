@@ -18,7 +18,8 @@ Provide a concise summary of the changes made and the motivation behind them.
 ## Verification Checklist
 - [ ] Code compiles cleanly under `-Wall -Wextra -Wpedantic -Werror`
 - [ ] `make check-format` passes without any formatting errors
-- [ ] `make test` unit test suite passes 100%
+- [ ] `make test`, `make kat`, and `make sanitize` pass with 0 failures/violations
+- [ ] `make timing` Dudect constant-time suite passes (when touching crypto/utils)
 - [ ] `make lint` static analysis completes without errors
 - [ ] Added or updated documentation in `docs/` where applicable
 - [ ] License comment headers are included in all new files
