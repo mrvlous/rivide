@@ -56,8 +56,13 @@ int test_ml_kem_768_invalid_ct(void) {
 
     ASSERT_OK(rivide_ml_kem_768_decaps(ss_decap, ct, sk));
 
-    /* Implicit rejection: shared secret must NOT match. */
+    /* Implicit rejection: shared secret must NOT match and must be deterministic. */
     ASSERT_MEM_NE(ss_encap, ss_decap, RIVIDE_ML_KEM_SS_BYTES);
+    {
+        uint8_t ss_decap_again[RIVIDE_ML_KEM_SS_BYTES];
+        ASSERT_OK(rivide_ml_kem_768_decaps(ss_decap_again, ct, sk));
+        ASSERT_MEM_EQ(ss_decap, ss_decap_again, RIVIDE_ML_KEM_SS_BYTES);
+    }
 
     return 0;
 }
@@ -131,8 +136,13 @@ int test_ml_kem_1024_invalid_ct(void) {
 
     ASSERT_OK(rivide_ml_kem_1024_decaps(ss_decap, ct, sk));
 
-    /* Implicit rejection: shared secret must NOT match. */
+    /* Implicit rejection: shared secret must NOT match and must be deterministic. */
     ASSERT_MEM_NE(ss_encap, ss_decap, RIVIDE_ML_KEM_SS_BYTES);
+    {
+        uint8_t ss_decap_again[RIVIDE_ML_KEM_SS_BYTES];
+        ASSERT_OK(rivide_ml_kem_1024_decaps(ss_decap_again, ct, sk));
+        ASSERT_MEM_EQ(ss_decap, ss_decap_again, RIVIDE_ML_KEM_SS_BYTES);
+    }
 
     return 0;
 }
