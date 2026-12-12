@@ -15,7 +15,7 @@ Add `rivide` to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-rivide = "1.1.7"
+rivide = "1.2.0"
 ```
 
 Or via `cargo add`:

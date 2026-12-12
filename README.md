@@ -7,7 +7,7 @@ Copyright (C) 2026 Moh. Ananda Firmansyah Putra
 
 # Rivide: Post-Quantum Cryptography C99 Library
 
-[![Version](https://img.shields.io/badge/Version-v1.1.7-informational.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/Version-v1.2.0-informational.svg)](CHANGELOG.md)
 [![npm version](https://img.shields.io/npm/v/rivide.svg?logo=npm&logoColor=white)](https://www.npmjs.com/package/rivide)
 [![Crates.io](https://img.shields.io/crates/v/rivide.svg?logo=rust&logoColor=white)](https://crates.io/crates/rivide)
 [![Documentation](https://docs.rs/rivide/badge.svg)](https://docs.rs/rivide)
@@ -288,7 +288,7 @@ For full documentation, refer to the [Rust Bindings Guide](bindings/rust/README.
 
 Rivide is committed to absolute transparency regarding cryptographic assurance and third-party validation:
 
-- **Third-Party Audit Status**: Rivide is an independent post-quantum cryptography implementation. **As of version 1.1.7, Rivide has NOT yet undergone a formal commercial third-party security audit** (e.g. from Trail of Bits, Cure53, or NCC Group). We actively welcome security researchers, academic peer reviews, and grant opportunities (such as OSTIF or NLnet) for independent auditing.
+- **Third-Party Audit Status**: Rivide is an independent post-quantum cryptography implementation. **As of version 1.2.0, Rivide has NOT yet undergone a formal commercial third-party security audit** (e.g. from Trail of Bits, Cure53, or NCC Group). We actively welcome security researchers, academic peer reviews, and grant opportunities (such as OSTIF or NLnet) for independent auditing.
 - **Verifiable Mathematical Rigor**: To provide concrete verification prior to commercial audits, Rivide enforces:
   - **NIST ACVP Known Answer Tests**: Official FIPS 202, FIPS 203, and FIPS 204 test vectors validated deterministically via `make kat`.
   - **Zero Dynamic Memory Allocation (0 Malloc)**: Eliminates heap vulnerabilities (use-after-free, double-free, heap corruption) by design.

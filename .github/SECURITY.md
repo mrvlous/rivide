@@ -24,7 +24,7 @@ Rivide is an independent post-quantum cryptography library implemented strictly 
 
 > [!WARNING]
 > **Independent Implementation Notice**:
-> As of version **1.1.7**, Rivide has **NOT yet undergone a formal commercial third-party security audit** by an external security assessment firm (such as Trail of Bits, Cure53, NCC Group, or Quarkslab).
+> As of version **1.2.0**, Rivide has **NOT yet undergone a formal commercial third-party security audit** by an external security assessment firm (such as Trail of Bits, Cure53, NCC Group, or Quarkslab).
 
 While the library is hardened against known side-channel vectors and passes comprehensive automated verification suites, cryptographic code inherently carries operational risks prior to external third-party evaluation. Organizations considering Rivide for mission-critical infrastructure must assess this status within their risk management framework.
 

@@ -63,7 +63,7 @@ Rivide is engineered for safe deployment in high-throughput concurrent environme
 ## 5. Audit Transparency & Defense-in-Depth Hybrid Cryptography
 
 ### Independent Implementation Notice
-Rivide is an independent post-quantum cryptography library. As of version **1.1.7**, Rivide has **NOT yet undergone a formal commercial third-party security audit** (e.g. from firms such as Trail of Bits, Cure53, or NCC Group). We actively welcome academic peer reviews, security researchers, and formal grant support (e.g. OSTIF, NLnet) to facilitate commercial third-party audits.
+Rivide is an independent post-quantum cryptography library. As of version **1.2.0**, Rivide has **NOT yet undergone a formal commercial third-party security audit** (e.g. from firms such as Trail of Bits, Cure53, or NCC Group). We actively welcome academic peer reviews, security researchers, and formal grant support (e.g. OSTIF, NLnet) to facilitate commercial third-party audits.
 
 ### Defense-in-Depth: The Hybrid Deployment Model
 To mitigate the inherent risk of newly standardized post-quantum schemes prior to decades of cryptanalysis, international security agencies (including **NIST**, **BSI Germany**, and **ANSSI France**) advocate for **Hybrid Cryptography**:

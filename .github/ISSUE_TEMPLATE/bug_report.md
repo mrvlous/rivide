@@ -26,7 +26,7 @@ Steps to reproduce the behavior:
 A clear and concise description of what you expected to happen.
 
 **Environment (please complete the following information):**
- - Rivide Version / Commit: [e.g. `v1.1.7` or `main` commit SHA]
+ - Rivide Version / Commit: [e.g. `v1.2.0` or `main` commit SHA]
  - OS: [e.g. Linux Ubuntu 24.04, macOS 15, Windows 11]
  - Compiler: [e.g. GCC 13.2, Clang 18, Apple Clang 16, MSVC 2022]
  - Architecture: [e.g. x86_64, ARM64 (Apple Silicon), AArch64, RISC-V]
