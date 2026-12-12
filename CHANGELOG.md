@@ -12,6 +12,28 @@ All notable changes to the **Rivide** Post-Quantum Cryptography library will be 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Security & Fixed
+- **ML-KEM Decapsulation Key Consistency (FIPS 203 Section 7.3, Issue #1)**:
+  - Verified `SHA3-256(pk) == h_pk` in constant time and validated embedded encapsulation key coefficients (`t_hat < 3329`) inside `ml_kem_decaps` (`src/pqc/ml_kem/ml_kem.c`) before decapsulation proceeds.
+- **ML-DSA Secret Key Bounds & Explicit Parameter Passing**:
+  - Validated unpacked `s1` and `s2` polynomial coefficients (`[-eta, eta]`) in `ml_dsa_sign_internal` (`src/pqc/ml_dsa/ml_dsa.c`) and passed `eta` explicitly to `ml_dsa_verify_internal`.
+- **Constant-Time Barrier & Dudect Harness Stability**:
+  - Added `RIVIDE_CONSTTIME_BARRIER` inside the `rivide_ct_memcmp` loop (`src/utils/mem.c`) and eliminated pointer cache-set aliasing in `test_dudect_ct_memcmp` (`tests/timing/test_dudect_kem.c`).
+- **CSPRNG Retry Bound**:
+  - Added `RIVIDE_GETRANDOM_MAX_RETRIES` in `src/utils/random.c` to prevent unbounded `EINTR`/`EAGAIN` retry loops on Linux.
+- **Rust & Node-API Binding Hardening**:
+  - Replaced derived `PartialEq`/`Clone` on Rust secret wrappers (`bindings/rust/src/kem.rs`, `dsa.rs`) with constant-time `ct_memcmp` equality, explicit `try_clone()`, and RAII cleansing on keygen/encaps/decaps error paths.
+  - Added `NAPI_CHECK_CLEANSE` error-path stack cleansing in `bindings/node/src/napi_kem.c` and `napi_dsa.c`, and replaced the string-literal empty buffer cast in `napi_common.h`.
+
+### Added
+- **Official NIST ACVP KAT Suite (`tests/kat/vectors/`)**:
+  - Replaced randomized roundtrip checks in `test_kat_ml_kem.c` and `test_kat_ml_dsa.c` with deterministic vectors from `usnistgov/ACVP-Server` (`vsId 42`), including negative `encapsulationKeyCheck`, `decapsulationKeyCheck`, and `sigVer` cases.
+- **Fuzzing, CI & Community Tooling**:
+  - Added `fuzz/fuzz_ml_dsa_sign.c` and seed corpora in `fuzz/corpus/`.
+  - Restricted CI workflow `permissions`, added ASan/UBSan (`make sanitize`), `cargo clippy -D warnings`, `prettier --check`, and `.github/dependabot.yml`.
+
 ## [1.1.7] - 2026-10-07
 
 ### Fixed
