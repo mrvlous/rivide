@@ -9,7 +9,7 @@ Copyright (C) 2026 Moh. Ananda Firmansyah Putra
 
 Welcome to the **Rivide Post-Quantum Cryptography (PQC) Library** comprehensive technical documentation portal.
 
-Rivide is an industrial-grade, zero-allocation, constant-time C99 post-quantum cryptography library providing full implementations of the finalized NIST post-quantum standards (**NIST FIPS 203 ML-KEM** and **NIST FIPS 204 ML-DSA**) with native bindings for **Node.js / TypeScript**, **Rust**, and **Python**.
+Rivide is a zero-allocation, constant-time-oriented C99 post-quantum cryptography library implementing the finalized NIST post-quantum standards (**NIST FIPS 203 ML-KEM** and **NIST FIPS 204 ML-DSA**) with native bindings for **Node.js / TypeScript** and **Rust**, plus a **Python** `ctypes` FFI quickstart example.
 
 ## Documentation Directory Index
 
@@ -30,7 +30,7 @@ Rivide is an industrial-grade, zero-allocation, constant-time C99 post-quantum c
 ### 3. [System Architecture](architecture/overview.md)
 - **[Subsystem Overview](architecture/overview.md)**: Software architecture, component boundaries, and module responsibilities.
 - **[Zero-Allocation Memory Model](architecture/memory_model.md)**: 0 Malloc principle, stack isolation, and volatile memory cleansing.
-- **[Hardware Acceleration](architecture/hardware_acceleration.md)**: 256-bit AVX2 and 128-bit ARM NEON SIMD vector optimization and CPU dispatch.
+- **[Hardware Acceleration](architecture/hardware_acceleration.md)**: 256-bit AVX2 and 128-bit ARM NEON SIMD polynomial arithmetic acceleration and CPU dispatch.
 - **[Node.js Bindings Architecture](architecture/node_bindings.md)**: Native Node-API C addon architecture and V8 garbage collector interaction.
 - **[Rust Bindings Architecture](architecture/rust_bindings.md)**: Raw FFI layers, safe abstractions, RAII zeroization, and crates.io bundling.
 

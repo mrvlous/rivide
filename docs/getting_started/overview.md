@@ -7,7 +7,7 @@ Copyright (C) 2026 Moh. Ananda Firmansyah Putra
 
 # Getting Started: Overview of Rivide
 
-**Rivide** is an enterprise-grade, high-performance Post-Quantum Cryptography (PQC) library engineered in pure ISO C99. It implements the finalized post-quantum standards established by the **National Institute of Standards and Technology (NIST)**:
+**Rivide** is a zero-allocation, portable Post-Quantum Cryptography (PQC) library engineered in pure ISO C99. It implements the finalized post-quantum standards established by the **National Institute of Standards and Technology (NIST)**:
 
 - **NIST FIPS 203**: Module-Lattice-Based Key Encapsulation Mechanism (**ML-KEM-768** and **ML-KEM-1024**).
 - **NIST FIPS 204**: Module-Lattice-Based Digital Signature Algorithm (**ML-DSA-65** and **ML-DSA-87**).
@@ -39,9 +39,9 @@ Rivide implements lattice-based cryptographic schemes rooted in the hardness of 
 4. **Automated Memory Cleansing**:
    - Provides volatile memory barriers (`rivide_cleanse`) to prevent compiler dead-store elimination from skipping private key zeroization.
 5. **Hardware SIMD Acceleration**:
-   - Executes native 256-bit AVX2 and 128-bit ARM NEON vectorized Number Theoretic Transform (NTT) polynomial arithmetic.
-6. **Multi-Language Native Ecosystem**:
-   - First-class support for **C99**, **Node.js / TypeScript** (`rivide`), **Rust** (`rivide`), and **Python** (ctypes FFI).
+   - Executes native 256-bit AVX2 and 128-bit ARM NEON vectorized polynomial addition, subtraction, and pointwise Montgomery multiplication (core NTT butterfly loops currently execute in scalar C99).
+6. **Multi-Language Ecosystem**:
+   - Native bindings for **C99**, **Node.js / TypeScript** (`rivide`), and **Rust** (`rivide`), plus a **Python** `ctypes` FFI example.
 
 ## Quick Navigation
 

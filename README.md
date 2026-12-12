@@ -290,14 +290,22 @@ Rivide is committed to absolute transparency regarding cryptographic assurance a
 
 - **Third-Party Audit Status**: Rivide is an independent post-quantum cryptography implementation. **As of version 1.1.7, Rivide has NOT yet undergone a formal commercial third-party security audit** (e.g. from Trail of Bits, Cure53, or NCC Group). We actively welcome security researchers, academic peer reviews, and grant opportunities (such as OSTIF or NLnet) for independent auditing.
 - **Verifiable Mathematical Rigor**: To provide concrete verification prior to commercial audits, Rivide enforces:
-  - **100% NIST CAVP Known Answer Tests**: 8/8 official test vectors validated via `make kat`.
+  - **NIST ACVP Known Answer Tests**: Official FIPS 202, FIPS 203, and FIPS 204 test vectors validated deterministically via `make kat`.
   - **Zero Dynamic Memory Allocation (0 Malloc)**: Eliminates heap vulnerabilities (use-after-free, double-free, heap corruption) by design.
-  - **Statistical Constant-Time Verification**: Dudect Welch's $t$-test verification ensures $|t| \le 1.85 \ll 4.50$ via `make timing`.
+  - **Statistical Constant-Time Verification**: Dudect Welch's $t$-test suite verifies $|t| < 4.50$ across key routines via `make timing` (subject to statistical runner variance).
   - **Automated Memory Sanitizers**: Clang AddressSanitizer and UndefinedBehaviorSanitizer pass with zero violations via `make sanitize`.
   - **Table-Free S-Box**: AES S-box calculated algebraically over $GF(2^8)$ to prevent cache-timing attacks.
 - **Recommended Production Strategy**: In accordance with NIST, BSI, and ANSSI post-quantum guidelines, we strongly encourage deploying Rivide in **Hybrid Mode** (combining ML-KEM-768 with classical AES-256-GCM or classical ECDH), ensuring uninterrupted protection even against potential theoretical advances against lattice schemes.
 
 For full vulnerability disclosure protocols and security policies, see [SECURITY.md](.github/SECURITY.md).
+
+## Project Status & Roadmap
+
+- **Implemented & Verified**: ML-KEM-768/1024 (FIPS 203), ML-DSA-65/87 (FIPS 204), SHA-3/SHAKE (FIPS 202), AES-128/256-GCM (SP 800-38D), Node.js and Rust bindings, official NIST ACVP deterministic KAT vectors, ASan/UBSan sanitization, and libFuzzer harnesses.
+- **Roadmap**:
+  - Independent third-party cryptographic security audit.
+  - Optional ML-KEM-512 (Category 1) and ML-DSA-44 (Category 2) parameter sets.
+  - Vectorized AVX2/NEON forward and inverse NTT butterfly loops (currently scalar C99, while polynomial add/sub/pointwise use SIMD).
 
 ## Master Makefile Command Automation
 

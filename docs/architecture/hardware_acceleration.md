@@ -5,15 +5,15 @@ Rivide Post-Quantum Cryptography Library
 Copyright (C) 2026 Moh. Ananda Firmansyah Putra
 -->
 
-# Architecture: Hardware SIMD Acceleration & Vectorized NTT
+# Architecture: Hardware SIMD Acceleration & CPU Dispatch
 
-This document details the Single Instruction, Multiple Data (SIMD) hardware vectorization engine and dynamic CPU feature detection architecture implemented in **Rivide**.
+This document details the Single Instruction, Multiple Data (SIMD) polynomial acceleration routines and dynamic CPU feature detection architecture implemented in **Rivide**.
 
 ## 1. Vector Acceleration Strategies
 
-Lattice-based cryptography algorithms spend up to 70% of execution cycles performing polynomial arithmetic and NTT butterfly loops over vectors of length $n = 256$.
+Rivide accelerates polynomial vector addition, subtraction, and pointwise Montgomery multiplication over vectors of length $n = 256$ (`rivide_simd_poly_add_reduce`, `rivide_simd_poly_sub_reduce`, `rivide_simd_poly_pointwise_montgomery`), while the core forward and inverse NTT butterfly loops execute in constant-time scalar C99.
 
-Rivide provides specialized SIMD vector implementations:
+Rivide provides specialized SIMD implementations for supported architectures:
 
 | Architecture | Instruction Set | Vector Width | Coefficients Per Vector |
 | :--- | :--- | :--- | :--- |
